@@ -1,0 +1,15 @@
+# Sistema operativo y temporales
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.bak
+
+# Dependencias y editores
+node_modules/
+.vscode/
+.idea/
+.env
+.env.local

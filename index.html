@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LR profesional-estudio — Alisado de nivel salón. Cuidado sin límites.</title>
+  <meta
+    name="description"
+    content="Catálogo educativo oficial de LR profesional-estudio. Fórmulas avanzadas de alisado orgánico, matiz para rubios, cuidado sin formol, línea infantil y tratamientos brasileños de salón."
+  />
+  <meta name="theme-color" content="#050507" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de progreso camaleónica ultra fina -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       1. BARRA DE NAVEGACIÓN FIJA (GLASSMORPHISM OSCURO ESTILO APPLE)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container">
+      <a href="#inicio" class="brand-lockup" aria-label="LR profesional-estudio Inicio">
+        <img
+          src="assets/logo-lr.png"
+          alt="Logo oficial LR profesional-estudio"
+          class="brand-logo-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+        />
+        <span class="brand-logo-fallback" style="display:none;" aria-hidden="true">LR</span>
+        <span class="brand-wordmark">LR profesional-estudio</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#lineas" class="nav-link">Líneas</a>
+        <a href="#kits-exclusivos" class="nav-link">Kits Exclusivos</a>
+        <a href="#diagnostico" class="nav-link">Diagnóstico Capilar</a>
+        <a href="#rutinas" class="nav-link">Rutinas de Salón</a>
+        <a href="#asesoria" class="nav-link">Asesoría Directa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="chameleon-indicator" id="activeLinePill" title="Línea en pantalla">
+          <span class="chameleon-dot" id="activeLineDot"></span>
+          <span class="chameleon-label" id="activeLineName">Ecoplastia Natural</span>
+        </div>
+
+        <button
+          class="nav-icon-btn"
+          id="searchToggleBtn"
+          aria-label="Abrir buscador"
+          aria-expanded="false"
+          aria-controls="appleSearchPanel"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+        </button>
+
+        <button
+          class="nav-icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="8" y2="8"/><line x1="4" x2="20" y1="16" y2="16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel desplegable de búsqueda en vivo estilo Apple Store -->
+    <div class="apple-search-panel" id="appleSearchPanel" aria-hidden="true">
+      <div class="apple-search-inner">
+        <div class="apple-search-bar">
+          <span class="apple-search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+          </span>
+          <input
+            type="search"
+            id="liveSearchInput"
+            class="apple-search-input"
+            placeholder="Buscar en LR profesional-estudio (ej. Blond, Sin Formol, Argán, Niñas, Kits...)"
+            autocomplete="off"
+            aria-label="Buscar producto o kit"
+          />
+          <button class="apple-search-close" id="searchCloseBtn" aria-label="Cerrar búsqueda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="apple-search-body" id="searchResultsWrap">
+          <div class="search-quick-links" id="searchQuickLinks">
+            <div class="search-section-label">Búsquedas rápidas</div>
+            <div class="search-quick-grid">
+              <button class="search-quick-btn" data-quick-query="Ecoplastia">Ecoplastia Natural</button>
+              <button class="search-quick-btn" data-quick-query="Blond">Rubios &amp; Matiz Blond</button>
+              <button class="search-quick-btn" data-quick-query="Sin Formol">LAXL Sin Formol</button>
+              <button class="search-quick-btn" data-quick-query="Luxurio">Línea Luxurio en Gel</button>
+              <button class="search-quick-btn" data-quick-query="Niñas">Divina Princess Niñas</button>
+              <button class="search-quick-btn" data-quick-query="Brasileña">Línea Brasileña</button>
+            </div>
+          </div>
+          <div class="search-results-list" id="searchResults" role="listbox"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="search-backdrop" id="searchBackdrop" aria-hidden="true"></div>
+
+  <!-- Menú Móvil Glassmorphism Oscuro -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <a href="#lineas" class="mobile-nav-link">Líneas</a>
+      <a href="#kits-exclusivos" class="mobile-nav-link">Kits Exclusivos (20)</a>
+      <a href="#diagnostico" class="mobile-nav-link">Diagnóstico Capilar</a>
+      <a href="#rutinas" class="mobile-nav-link">Rutinas de Salón</a>
+      <a href="#asesoria" class="mobile-nav-link">Asesoría Directa</a>
+      <div class="mobile-drawer-cta">
+        <a
+          href="https://wa.me/593995510724?text=Hola%20LR%20profesional-estudio%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20l%C3%ADneas%20profesionales"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-pill btn-pill-white"
+        >
+          <span>Consultar por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. HERO PRINCIPAL (FULL-WIDTH NEGRO MATE DE LUJO #050507)
+       ====================================================================== -->
+  <section class="hero-flagship" id="inicio">
+    <div class="hero-ambient-glow" id="heroAmbientGlow" aria-hidden="true"></div>
+
+    <div class="hero-container">
+      <div class="hero-header-copy">
+        <span class="hero-eyebrow">LR PROFESIONAL ESTUDIO</span>
+        <h1 class="hero-display-title">
+          Alisado de nivel salón.<br />
+          <span class="hero-title-subtle">Cuidado sin límites.</span>
+        </h1>
+        <p class="hero-lead">
+          Fórmulas avanzadas diseñadas para transformar cada hebra, con el brillo y la suavidad que tu cabello merece.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#lineas" class="btn-pill btn-pill-white">
+            <span>Explorar Líneas</span>
+          </a>
+          <a href="#diagnostico" class="btn-pill btn-pill-glass">
+            <span>Diagnóstico Capilar</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Composición flotante estilo Apple Keynote -->
+      <div class="hero-stage-wrap">
+        <div class="hero-stage-halo" id="heroStageHalo" aria-hidden="true"></div>
+
+        <div class="hero-floating-stage" id="heroStage" role="button" tabindex="0" aria-label="Explorar línea destacada"></div>
+
+        <div class="hero-stage-caption">
+          <div class="hero-caption-text">
+            <span class="hero-caption-badge" id="heroCaptionBadge">Línea 01 · Alisado de Alto Poder</span>
+            <h2 class="hero-caption-name" id="heroCaptionName">Ecoplastia Natural</h2>
+            <p class="hero-caption-tagline" id="heroCaptionTagline">Dominio absoluto para cabellos naturales, afro y resistentes</p>
+          </div>
+          <button class="hero-jump-link" id="heroJumpBtn">
+            <span>Descubrir línea</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Píldoras de color camaleónicas estilo selector de acabados Apple -->
+        <div class="hero-line-switcher" aria-label="Explorar líneas">
+          <div class="hero-pills-track" id="heroPills" role="tablist"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. BENTO GRID / BLOQUES POR LÍNEA (9 LÍNEAS ESTILO APPLE.COM/LA)
+       ====================================================================== -->
+  <main id="lineas" class="lines-showcase">
+    <div id="linesContainer"></div>
+  </main>
+
+  <!-- ======================================================================
+       4. SECCIÓN EXCLUSIVA: KITS PROFESIONALES Y POSTCUIDADO (20 KITS)
+       ====================================================================== -->
+  <section class="kits-shelf-section" id="kits-exclusivos">
+    <div class="apple-container">
+      <div class="section-intro reveal">
+        <span class="section-eyebrow">Sistemas Completos de Salón</span>
+        <h2 class="section-headline">Kits Profesionales y Postcuidado.</h2>
+        <p class="section-subcopy">
+          Explora los 20 sistemas diseñados para trabajar en sinergia: desde alisados completos de 3 a 5 pasos hasta mantenimiento sin sal, matiz para rubios, cuidado infantil y línea brasileña.
+        </p>
+      </div>
+
+      <!-- Filtros tipo píldora Apple + toggle carrusel / cuadrícula -->
+      <div class="kits-controls reveal">
+        <div class="kits-filter-pills" id="kitsFilterBar" role="tablist" aria-label="Filtrar kits por categoría"></div>
+
+        <div class="kits-toolbar">
+          <span class="kits-count-label" id="kitsCounterBadge">Mostrando 20 de 20 Kits</span>
+          <div class="kits-view-actions">
+            <button class="view-toggle-btn" id="kitsViewToggle" aria-pressed="false">
+              <span class="view-toggle-icon" id="kitsViewToggleIcon"></span>
+              <span id="kitsViewToggleText">Ver los 20 en cuadrícula</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carrusel horizontal fluido estilo Apple (conmuta a cuadrícula si el usuario lo elige) -->
+    <div class="kits-carousel-shell" id="kitsCarouselShell">
+      <button class="carousel-nav-btn carousel-prev" id="kitsPrevBtn" aria-label="Ver kits anteriores">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+
+      <div class="kits-track is-carousel" id="kitsGrid" tabindex="0" aria-label="Carrusel de kits profesionales"></div>
+
+      <button class="carousel-nav-btn carousel-next" id="kitsNextBtn" aria-label="Ver siguientes kits">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. DIAGNÓSTICO CAPILAR INTERACTIVO (3 PASOS, MINIMALISTA APPLE)
+       ====================================================================== -->
+  <section class="diagnosis-section" id="diagnostico">
+    <div class="apple-container">
+      <div class="section-intro centered reveal">
+        <span class="section-eyebrow">Asesoría Interactiva</span>
+        <h2 class="section-headline">Diagnóstico Capilar en 3 pasos.</h2>
+        <p class="section-subcopy">
+          Responde tres preguntas clave y descubre la fórmula o kit exacto de LR profesional-estudio calibrado para tu hebra.
+        </p>
+      </div>
+
+      <div class="diagnosis-card reveal" id="quizShell"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. RUTINAS DE SALÓN (4 TARJETAS EDUCATIVAS EN MODAL)
+       ====================================================================== -->
+  <section class="routines-section" id="rutinas">
+    <div class="apple-container">
+      <div class="section-intro reveal">
+        <span class="section-eyebrow">Educación Profesional</span>
+        <h2 class="section-headline">Rutinas de Salón.</h2>
+        <p class="section-subcopy">
+          Conocimiento técnico claro para cuidar tu cabello, prolongar cada alisado y aplicar cada activo con criterio de estilista.
+        </p>
+      </div>
+
+      <div class="routines-grid" id="guidesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. BLOQUE DE ASESORÍA DIRECTA
+       ====================================================================== -->
+  <section class="advisory-section" id="asesoria">
+    <div class="apple-container">
+      <div class="advisory-panel reveal">
+        <div class="advisory-content">
+          <span class="section-eyebrow advisory-eyebrow">Asesoría Directa · LR profesional-estudio</span>
+          <h2 class="advisory-title">Te guiamos a elegir la fórmula perfecta para tu cabello o salón.</h2>
+          <p class="advisory-desc">
+            Recibe orientación personalizada sobre activos, protocolos de aplicación paso a paso y combinaciones ideales de mantenimiento por WhatsApp.
+          </p>
+          <div class="advisory-actions">
+            <a
+              href="https://wa.me/593995510724?text=Hola%20LR%20profesional-estudio%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20l%C3%ADneas%20y%20asesor%C3%ADa%20capilar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-pill btn-pill-white"
+            >
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.66a11.85 11.85 0 0 0 5.75 1.47h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.43Zm-8.46 18.32h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 0 1-1.52-5.27c0-5.44 4.43-9.87 9.9-9.87 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+              <span>Escribir por WhatsApp · +593 99 551 0724</span>
+            </a>
+            <a href="#diagnostico" class="btn-pill btn-pill-glass">
+              <span>Hacer Diagnóstico Capilar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       8. FOOTER SOBRIO OSCURO ESTILO APPLE
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="apple-container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#inicio" class="footer-brand-lockup" aria-label="LR profesional-estudio">
+            <img
+              src="assets/logo-lr.png"
+              alt="LR profesional-estudio"
+              class="footer-logo-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+            />
+            <span class="brand-logo-fallback" style="display:none;" aria-hidden="true">LR</span>
+            <span class="footer-brand-name">LR profesional-estudio</span>
+          </a>
+          <p class="footer-summary">
+            Catálogo profesional educativo especializado en alisados orgánicos, matiz para rubios, sistemas sin formol, cuidado infantil y rituales brasileños de salón.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Líneas Capilares</h4>
+          <ul class="footer-links" id="footerLineLinks"></ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explorar</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#lineas">Todas las Líneas</a></li>
+            <li><a href="#kits-exclusivos">Kits Exclusivos (20)</a></li>
+            <li><a href="#diagnostico">Diagnóstico Capilar</a></li>
+            <li><a href="#rutinas">Rutinas de Salón</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Asesoría Directa</h4>
+          <p class="footer-contact-note">Atención técnica personalizada para estilistas y cuidado capilar en casa.</p>
+          <a
+            href="https://wa.me/593995510724?text=Hola%20LR%20profesional-estudio%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20productos%20capilares"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-wa-link"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.66a11.85 11.85 0 0 0 5.75 1.47h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.43Zm-8.46 18.32h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 0 1-1.52-5.27c0-5.44 4.43-9.87 9.9-9.87 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+            <span>+593 99 551 0724</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© LR profesional-estudio. Catálogo oficial informativo y educativo.</span>
+        <span>Asesoría técnica capilar · Sin intermediarios.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante Camaleónico de WhatsApp -->
+  <a
+    id="floatingWaBtn"
+    href="https://wa.me/593995510724?text=Hola%20LR%20profesional-estudio%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20l%C3%ADneas%20capilares"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    aria-label="Consultar por WhatsApp con LR profesional-estudio"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.66a11.85 11.85 0 0 0 5.75 1.47h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.43Zm-8.46 18.32h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 0 1-1.52-5.27c0-5.44 4.43-9.87 9.9-9.87 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- ======================================================================
+       MODAL LIMPIO ESTILO APPLE (MODO DE USO, BENEFICIOS Y RUTINAS)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog" id="modalDialog">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Cerrar ventana">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="mockups.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
