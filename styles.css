@@ -643,7 +643,9 @@ a {
   width: auto;
   height: auto;
   object-fit: contain;
-  transition: transform 0.45s var(--ease-luxury);
+  background: transparent;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.72));
+  transition: transform 0.45s var(--ease-luxury), filter 0.45s ease;
 }
 
 .mockup-svg {
@@ -768,32 +770,28 @@ a {
 .hero-floating-stage {
   position: relative;
   z-index: 2;
-  width: min(350px, 82vw);
-  height: 365px;
+  width: min(360px, 84vw);
+  height: 360px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #FFFFFF;
-  border-radius: 26px;
-  border: 2px solid rgba(212, 175, 55, 0.48);
-  padding: 18px;
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72), 0 0 40px rgba(212, 175, 55, 0.16);
+  background: transparent;
+  padding: 12px;
   cursor: pointer;
-  overflow: hidden;
-  transition: transform 0.4s var(--ease-luxury), border-color 0.35s ease;
+  transition: transform 0.4s var(--ease-luxury);
 }
 
 .hero-floating-stage:hover {
   transform: translateY(-4px);
-  border-color: var(--gold-champagne);
 }
 
 .hero-floating-stage .visual-frame img {
-  max-height: 325px;
+  max-height: 335px;
+  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.85));
 }
 
 .hero-floating-stage:hover .visual-frame img {
-  transform: scale(1.035);
+  transform: scale(1.04);
 }
 
 .hero-stage-caption {
@@ -1047,21 +1045,20 @@ a {
   justify-content: center;
   min-height: 410px;
   border-radius: 22px;
-  background: #FFFFFF;
-  border: 1.5px solid rgba(212, 175, 55, 0.38);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+  background: radial-gradient(circle at 50% 50%, rgba(var(--line-rgb), 0.18) 0%, rgba(20, 20, 26, 0.85) 52%, #09090B 100%);
+  border: 1px solid rgba(212, 175, 55, 0.24);
   overflow: hidden;
   cursor: pointer;
   transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .flagship-visual-col:hover {
-  border-color: var(--gold-champagne);
-  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.58), 0 0 28px rgba(212, 175, 55, 0.18);
+  border-color: rgba(232, 201, 122, 0.58);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
 }
 
 .flagship-visual-col:hover .visual-frame img {
-  transform: scale(1.035);
+  transform: scale(1.045) translateY(-4px);
 }
 
 .studio-halo {
@@ -1080,7 +1077,7 @@ a {
 }
 
 .flagship-stage .visual-frame img {
-  max-height: 360px;
+  max-height: 365px;
 }
 
 .flagship-size-tag {
@@ -1237,8 +1234,8 @@ a {
   align-items: center;
   justify-content: center;
   border-radius: 18px;
-  background: #FFFFFF;
-  border: 1.5px solid rgba(212, 175, 55, 0.32);
+  background: radial-gradient(circle at 50% 52%, rgba(var(--card-rgb, var(--line-rgb)), 0.2) 0%, rgba(18, 18, 24, 0.9) 55%, #09090B 100%);
+  border: 1px solid rgba(212, 175, 55, 0.2);
   padding: 16px;
   overflow: hidden;
   cursor: pointer;
@@ -1246,11 +1243,11 @@ a {
 }
 
 .bento-tile:hover .bento-visual-stage {
-  border-color: var(--gold-champagne);
+  border-color: rgba(232, 201, 122, 0.55);
 }
 
 .bento-tile:hover .bento-visual-stage .visual-frame img {
-  transform: scale(1.04);
+  transform: scale(1.045) translateY(-4px);
 }
 
 .bento-tile.is-wide .bento-visual-stage {
@@ -1262,11 +1259,11 @@ a {
 }
 
 .bento-visual-stage .visual-frame img {
-  max-height: 260px;
+  max-height: 262px;
 }
 
 .bento-tile.is-wide .bento-visual-stage .visual-frame img {
-  max-height: 310px;
+  max-height: 315px;
 }
 
 .bento-size-badge {
@@ -1704,8 +1701,8 @@ a {
   align-items: center;
   justify-content: center;
   border-radius: 18px;
-  background: #FFFFFF;
-  border: 1.5px solid rgba(212, 175, 55, 0.32);
+  background: radial-gradient(circle at 50% 50%, rgba(var(--kit-rgb), 0.2) 0%, rgba(16, 16, 22, 0.9) 55%, #09090B 100%);
+  border: 1px solid rgba(212, 175, 55, 0.2);
   padding: 14px;
   overflow: hidden;
   cursor: pointer;
@@ -1713,15 +1710,15 @@ a {
 }
 
 .kit-card:hover .kit-visual-stage {
-  border-color: var(--gold-champagne);
+  border-color: rgba(232, 201, 122, 0.55);
 }
 
 .kit-card:hover .kit-visual-stage .visual-frame img {
-  transform: scale(1.04);
+  transform: scale(1.045) translateY(-4px);
 }
 
 .kit-visual-stage .visual-frame img {
-  max-height: 225px;
+  max-height: 228px;
 }
 
 .kit-body {
@@ -1955,8 +1952,8 @@ a {
   align-items: center;
   justify-content: center;
   border-radius: 20px;
-  background: #FFFFFF;
-  border: 1.5px solid rgba(212, 175, 55, 0.38);
+  background: radial-gradient(circle at 50% 50%, rgba(var(--ch-rgb), 0.22) 0%, rgba(18, 18, 24, 0.92) 55%, #09090B 100%);
+  border: 1px solid rgba(212, 175, 55, 0.28);
   padding: 18px;
   overflow: hidden;
 }
@@ -1966,7 +1963,7 @@ a {
 }
 
 .diag-result-stage .visual-frame img {
-  max-height: 290px;
+  max-height: 295px;
 }
 
 .diag-result-badge {
@@ -2417,18 +2414,18 @@ a {
 .modal-visual-stage {
   position: relative;
   border-radius: 22px;
-  padding: 20px;
-  min-height: 330px;
+  padding: 22px;
+  min-height: 335px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #FFFFFF;
-  border: 1.5px solid rgba(212, 175, 55, 0.42);
+  background: radial-gradient(circle at 50% 50%, rgba(var(--modal-rgb, 212, 175, 55), 0.22) 0%, rgba(16, 16, 22, 0.94) 56%, #09090B 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
   overflow: hidden;
 }
 
 .modal-visual-stage .visual-frame img {
-  max-height: 295px;
+  max-height: 300px;
 }
 
 .modal-specs-card {
