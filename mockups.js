@@ -249,7 +249,7 @@ window.handleVisualError = function (imgEl) {
 function renderItemVisual(item, uidSuffix = "") {
   const isModal = uidSuffix === "modal";
   if (item.image) {
-    const srcWithVer = item.image.includes("?") ? item.image : `${item.image}?v=5`;
+    const srcWithVer = item.image.includes("?") ? item.image : `${item.image}?v=6`;
     const fbAttr = item.fallbackImage ? `data-fallback="${item.fallbackImage}"` : "";
     return `
       <div class="visual-frame has-photo">

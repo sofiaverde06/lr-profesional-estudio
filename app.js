@@ -23,21 +23,31 @@
   };
 
   /* ========================================================================
-     1. MOTOR CAMALEÓNICO GLOBAL
+     1. MOTOR DE ATMÓSFERA DINÁMICA GLOBAL (--accent-color & --ambient-glow)
      ======================================================================== */
   function applyChameleonTheme(lineId, customOverride = null) {
     const line = LINE_MAP[lineId] || LINES[0];
     const primary = customOverride?.primary || line.theme.primary;
     const secondary = customOverride?.secondary || line.theme.secondary;
+    const ambientGlow = customOverride?.ambientGlow || line.theme.ambientGlow || primary;
+    const ambientDeep = customOverride?.ambientDeep || line.theme.ambientDeep || secondary;
+    const btnText = customOverride?.btnText || line.theme.btnText || "#09090B";
     const rgb = customOverride?.rgb || line.theme.rgb;
     const secondaryRgb = line.theme.secondaryRgb || rgb;
     const label = customOverride?.label || line.shortName;
 
     const root = document.documentElement;
+    root.style.setProperty("--accent-color", primary);
+    root.style.setProperty("--accent-soft", secondary);
+    root.style.setProperty("--ambient-glow", ambientGlow);
+    root.style.setProperty("--ambient-deep", ambientDeep);
+    root.style.setProperty("--accent-btn-text", btnText);
     root.style.setProperty("--ch-primary", primary);
     root.style.setProperty("--ch-secondary", secondary);
     root.style.setProperty("--ch-rgb", rgb);
     root.style.setProperty("--ch-secondary-rgb", secondaryRgb);
+
+    document.body.dataset.activeLine = line.id;
 
     const activeNameEl = document.getElementById("activeLineName");
     if (activeNameEl) activeNameEl.textContent = label;
@@ -173,7 +183,7 @@
 
       if (isFullFlagship && items.length === 1) {
         const item = items[0];
-        const reversed = lineIdx === 1; // Eco Plastia Blond alterna posición visual
+        const reversed = lineIdx % 2 === 1;
         bodyHtml = renderFullFlagshipTile(item, line, reversed);
       } else {
         const kidsIntro = isKids
@@ -203,14 +213,24 @@
              </div>`
           : "";
 
+        const useAlternatingRows = items.length <= 3;
+
         bodyHtml = `
           ${kidsIntro}
           ${brazilSwitcher}
-          <div class="bento-grid-2">
-            ${items
-              .map((item, idx) => renderBentoTile(item, line, isProMixed && idx === 0))
-              .join("")}
-          </div>`;
+          ${
+            useAlternatingRows
+              ? `<div class="editorial-stack">
+                   ${items
+                     .map((item, idx) => renderEditorialRow(item, line, idx % 2 === 1))
+                     .join("")}
+                 </div>`
+              : `<div class="bento-grid-2">
+                   ${items
+                     .map((item) => renderBentoTile(item, line, false))
+                     .join("")}
+                 </div>`
+          }`;
       }
 
       const kitsFooterHtml =
@@ -289,7 +309,7 @@
         section.style.setProperty("--line-secondary", st.secondary);
         section.style.setProperty("--line-rgb", st.rgb);
 
-        section.querySelectorAll(".bento-tile").forEach((tile) => {
+        section.querySelectorAll(".bento-tile, .editorial-row").forEach((tile) => {
           tile.classList.toggle("is-highlighted", tile.dataset.itemCard === st.kitId);
         });
 
@@ -297,6 +317,84 @@
         applyChameleonTheme("brasilena-especializada", st);
       });
     }
+  }
+
+  function renderEditorialRow(item, line, reversed = false) {
+    let accent = line.theme.primary;
+    let secondary = line.theme.secondary;
+    let rgb = line.theme.rgb;
+
+    if (item.subThemeKey && line.subThemes && line.subThemes[item.subThemeKey]) {
+      accent = line.subThemes[item.subThemeKey].primary;
+      secondary = line.subThemes[item.subThemeKey].secondary;
+      rgb = line.subThemes[item.subThemeKey].rgb;
+    }
+
+    const sizeLabel = item.kind === "kit" ? item.badge : item.size;
+
+    return `
+    <article
+      class="editorial-row ${reversed ? "reversed" : ""} reveal"
+      data-item-card="${item.id}"
+      style="--card-accent: ${accent}; --card-secondary: ${secondary}; --card-rgb: ${rgb};"
+    >
+      <div class="editorial-row-visual" data-open-item="${item.id}" data-open-tab="uso" role="button" tabindex="0" aria-label="Ver detalles de ${item.name}">
+        <span class="editorial-float-size">${sizeLabel}</span>
+        ${renderItemVisual(item, "row")}
+      </div>
+
+      <div class="editorial-row-copy">
+        <div class="editorial-copy-head">
+          <span class="editorial-micro-kicker">${line.shortName} · ${sizeLabel}</span>
+          <h3 class="product-name-lg">${item.name}</h3>
+          <p class="bento-sub">${item.subtitle}</p>
+        </div>
+
+        <p class="product-lead-text">${item.purpose}</p>
+
+        <div class="editorial-specs-open">
+          <div>
+            <div class="spec-label">Cabello ideal</div>
+            <div class="spec-value">${item.idealHair}</div>
+          </div>
+
+          ${
+            item.contents
+              ? `<div>
+                   <div class="spec-label">Qué incluye</div>
+                   <div class="spec-value">${item.contents.join(" · ")}</div>
+                 </div>`
+              : ""
+          }
+
+          <div>
+            <div class="spec-label">Activos clave</div>
+            <div class="actives-row">
+              ${item.actives
+                .slice(0, 4)
+                .map((a) => `<span class="active-chip">${a}</span>`)
+                .join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="card-cta-row">
+          <a
+            href="${getWhatsAppUrl(item.name)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill btn-pill-accent"
+          >
+            ${UI_ICONS.whatsapp}
+            <span>Consultar por WhatsApp</span>
+          </a>
+          <button class="btn-pill btn-pill-ghost-editorial" data-open-item="${item.id}" data-open-tab="uso">
+            <span>Ver modo de uso</span>
+            ${UI_ICONS.arrowRight}
+          </button>
+        </div>
+      </div>
+    </article>`;
   }
 
   function renderFullFlagshipTile(item, line, reversed = false) {
@@ -337,18 +435,19 @@
         </div>
 
         <div class="card-cta-row">
-          <button class="btn-pill btn-pill-outline-gold" data-open-item="${item.id}" data-open-tab="uso">
-            <span>Ver modo de uso</span>
-          </button>
           <a
             href="${getWhatsAppUrl(item.name)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-pill btn-pill-gold"
+            class="btn-pill btn-pill-accent"
           >
             ${UI_ICONS.whatsapp}
             <span>Consultar por WhatsApp</span>
           </a>
+          <button class="btn-pill btn-pill-ghost-editorial" data-open-item="${item.id}" data-open-tab="uso">
+            <span>Ver modo de uso</span>
+            ${UI_ICONS.arrowRight}
+          </button>
         </div>
       </div>
 
@@ -420,18 +519,18 @@
         </div>
 
         <div class="card-cta-row">
-          <button class="btn-pill btn-pill-sm btn-pill-outline-gold" data-open-item="${item.id}" data-open-tab="uso">
-            <span>Ver modo de uso</span>
-          </button>
           <a
             href="${getWhatsAppUrl(item.name)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-pill btn-pill-sm btn-pill-gold"
+            class="btn-pill btn-pill-sm btn-pill-accent"
           >
             ${UI_ICONS.whatsapp}
             <span>Consultar por WhatsApp</span>
           </a>
+          <button class="btn-pill btn-pill-sm btn-pill-ghost-editorial" data-open-item="${item.id}" data-open-tab="uso">
+            <span>Ver modo de uso</span>
+          </button>
         </div>
       </div>
     </article>`;
@@ -576,18 +675,18 @@
           </div>
 
           <div class="kit-actions">
-            <button class="btn-pill btn-pill-sm btn-pill-outline-gold" data-open-item="${kit.id}" data-open-tab="uso">
-              <span>Ver modo de uso</span>
-            </button>
             <a
               href="${getWhatsAppUrl(kit.name)}"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-pill btn-pill-sm btn-pill-gold"
+              class="btn-pill btn-pill-sm btn-pill-accent"
             >
               ${UI_ICONS.whatsapp}
               <span>Consultar por WhatsApp</span>
             </a>
+            <button class="btn-pill btn-pill-sm btn-pill-ghost-editorial" data-open-item="${kit.id}" data-open-tab="uso">
+              <span>Ver modo de uso</span>
+            </button>
           </div>
         </article>`;
       })
@@ -1161,31 +1260,66 @@
   }
 
   /* ========================================================================
-     9. OBSERVERS (CAMALEÓN EN SCROLL + ANIMACIONES APPLE REVEAL)
+     9. OBSERVERS (ATMÓSFERA DINÁMICA EN SCROLL + ANIMACIONES EDITORIAL REVEAL)
      ======================================================================== */
   function initObserversAndScroll() {
+    const visibleRatios = new Map();
+
     const lineObserver = new IntersectionObserver(
       (entries) => {
-        if (Date.now() < lockScrollThemeUntil) return;
-        let best = null;
         for (const entry of entries) {
+          const key = entry.target.dataset.lineSection || entry.target.id;
           if (entry.isIntersecting) {
-            if (!best || entry.intersectionRatio > best.intersectionRatio) {
-              best = entry;
-            }
+            visibleRatios.set(key, { ratio: entry.intersectionRatio, el: entry.target });
+          } else {
+            visibleRatios.delete(key);
           }
         }
-        if (best && best.target.dataset.lineSection) {
-          applyChameleonTheme(best.target.dataset.lineSection);
+
+        if (Date.now() < lockScrollThemeUntil) return;
+
+        let bestEntry = null;
+        for (const val of visibleRatios.values()) {
+          if (!bestEntry || val.ratio > bestEntry.ratio) {
+            bestEntry = val;
+          }
+        }
+
+        if (!bestEntry) return;
+
+        const targetEl = bestEntry.el;
+        if (targetEl.dataset.lineSection) {
+          applyChameleonTheme(targetEl.dataset.lineSection);
+        } else if (targetEl.id === "inicio") {
+          const activeHeroLine = LINES[activeHeroIndex] || LINES[0];
+          applyChameleonTheme(activeHeroLine.id);
+        } else if (targetEl.id === "kits-exclusivos") {
+          const filterObj = KIT_FILTERS.find((f) => f.id === activeKitFilter);
+          applyChameleonTheme(filterObj?.lineId || "keratina-argan");
         }
       },
       {
-        rootMargin: "-28% 0px -46% 0px",
-        threshold: [0.1, 0.25, 0.5]
+        rootMargin: "-18% 0px -32% 0px",
+        threshold: [0.05, 0.15, 0.3, 0.5, 0.75]
       }
     );
 
+    const heroEl = document.getElementById("inicio");
+    if (heroEl) lineObserver.observe(heroEl);
     document.querySelectorAll("[data-line-section]").forEach((sec) => lineObserver.observe(sec));
+    const kitsEl = document.getElementById("kits-exclusivos");
+    if (kitsEl) lineObserver.observe(kitsEl);
+
+    // Clic en enlaces de línea del footer activa la atmósfera al instante
+    document.querySelectorAll('a[href^="#linea-"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        const lineId = link.getAttribute("href").replace("#linea-", "");
+        if (LINE_MAP[lineId]) {
+          lockScrollThemeBriefly(1100);
+          applyChameleonTheme(lineId);
+        }
+      });
+    });
 
     const revealObserver = new IntersectionObserver(
       (entries) => {
