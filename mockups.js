@@ -248,45 +248,23 @@ window.handleVisualError = function (imgEl) {
 
 function renderItemVisual(item, uidSuffix = "") {
   const isModal = uidSuffix === "modal";
-  const innerMedia = item.image
-    ? `<img
-         src="${item.image}"
-         alt="${item.name}"
-         loading="${isModal ? "eager" : "lazy"}"
-         decoding="async"
-         draggable="false"
-         data-item-id="${item.id || ""}"
-         ${item.fallbackImage ? `data-fallback="${item.fallbackImage}"` : ""}
-         onerror="window.handleVisualError(this)"
-       />`
-    : buildMockupMarkup(item, uidSuffix);
-
-  const depthLayer = item.image
-    ? `<div class="bottle-3d-depth" aria-hidden="true">
-         <img src="${item.image}" alt="" draggable="false" loading="${isModal ? "eager" : "lazy"}" />
-       </div>`
-    : "";
-
+  if (item.image) {
+    const fbAttr = item.fallbackImage ? `data-fallback="${item.fallbackImage}"` : "";
+    return `
+      <div class="visual-frame has-photo">
+        <img
+          src="${item.image}"
+          alt="${item.name}"
+          loading="${isModal ? "eager" : "lazy"}"
+          decoding="async"
+          data-item-id="${item.id || ""}"
+          ${fbAttr}
+          onerror="window.handleVisualError(this)"
+        />
+      </div>`;
+  }
   return `
-    <div
-      class="bottle-3d-stage ${isModal ? "is-modal-3d" : ""}"
-      data-3d-stage="${isModal ? "modal" : "card"}"
-      role="button"
-      tabindex="0"
-      aria-pressed="false"
-      aria-label="Girar o pausar envase 3D de ${item.name}"
-    >
-      <div class="bottle-3d-levitate">
-        <div class="bottle-3d-object">
-          ${depthLayer}
-          <div class="visual-frame ${item.image ? "has-photo" : "has-mockup"} bottle-3d-body">
-            ${innerMedia}
-          </div>
-          <div class="bottle-3d-sheen" aria-hidden="true"></div>
-          <div class="bottle-3d-glare" aria-hidden="true"></div>
-        </div>
-      </div>
-      <div class="bottle-3d-shadow" aria-hidden="true"></div>
-      <span class="spin-toggle-pill" aria-hidden="true">↻ Toca para girar</span>
+    <div class="visual-frame has-mockup">
+      ${buildMockupMarkup(item, uidSuffix)}
     </div>`;
 }

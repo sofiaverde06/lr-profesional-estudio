@@ -47,7 +47,7 @@ const LINES = [
       "Dejar actuar según el grosor y resistencia de la fibra capilar (40 a 60 minutos).",
       "Secar al 100% con secador y sellar con plancha profesional en mechones finos."
     ],
-    featuredImage: "assets/productos/1.png",
+    featuredImage: "assets/fotos/ecoplastia-natural-1l.jpg",
     featuredFallback: "assets/products/ecoplastia-natural-1l.jpg",
     featuredMockup: {
       type: "bottle",
@@ -94,7 +94,7 @@ const LINES = [
       "Enjuagar parcialmente si se requiere matiz suave, secar al 100% y planchar a temperatura controlada (180°C – 200°C).",
       "Finalizar con Extreme Repair Blonde para sellar cutículas y fijar el tono."
     ],
-    featuredImage: "assets/productos/4.png",
+    featuredImage: "assets/fotos/eco-plastia-blond-1l.jpg",
     featuredFallback: "assets/products/eco-plastia-blond.jpg",
     featuredMockup: {
       type: "bottle",
@@ -142,7 +142,7 @@ const LINES = [
       "Reconstruir y sellar el brillo espejo con Mascarilla Capilar Luxurio.",
       "Proteger diariamente antes del secador o plancha con Termoprotector SOS."
     ],
-    featuredImage: "assets/productos/9.png",
+    featuredImage: "assets/fotos/keratina-luxy-gel.jpg",
     featuredFallback: "assets/products/keratina-luxy-gel.jpg",
     featuredMockup: {
       type: "bottle",
@@ -188,7 +188,7 @@ const LINES = [
       "Dejar actuar según diagnóstico, secar y sellar con plancha profesional.",
       "Reconstruir y activar el brillo con el Repolarizador LAXL sin formol."
     ],
-    featuredImage: "assets/productos/16.png",
+    featuredImage: "assets/fotos/keratina-sin-formol-laxl.jpg",
     featuredFallback: "assets/products/repolarizador-laxl.jpg",
     featuredMockup: {
       type: "bottle",
@@ -234,7 +234,7 @@ const LINES = [
       "Respetar el tiempo de pose para permitir la penetración de lípidos y argán.",
       "Secar con cepillo y cauterizar con plancha profesional para activar el brillo espejo."
     ],
-    featuredImage: "assets/productos/21.png",
+    featuredImage: "assets/fotos/cristal-keratina.jpg",
     featuredFallback: "assets/products/cristal-keratina.jpg",
     featuredMockup: {
       type: "bottle",
@@ -280,7 +280,7 @@ const LINES = [
       "Dejar actuar 40 a 50 minutos para nutrir el córtex capilar.",
       "Brushing completo y sellado con plancha para despertar el efecto Brillo de Oro."
     ],
-    featuredImage: "assets/productos/25.png",
+    featuredImage: "assets/fotos/keratina-argan.jpg",
     featuredFallback: "assets/products/keratina-argan.jpg",
     featuredMockup: {
       type: "bottle",
@@ -326,7 +326,7 @@ const LINES = [
       "Masajear suavemente para activar la penetración y dejar actuar de 10 a 15 minutos con gorro térmico.",
       "Enjuagar (en el caso de la ampolla) o finalizar con brushing para un sellado inmediato."
     ],
-    featuredImage: "assets/productos/28.png",
+    featuredImage: "assets/fotos/elixir-magic.jpg",
     featuredFallback: "assets/products/elixir-magic.jpg",
     featuredMockup: {
       type: "elixir",
@@ -373,7 +373,7 @@ const LINES = [
       "Nutrir con My Love Hidratación Perfecta Paso 3 para un desenredo sin tirones.",
       "Sellar suavemente utilizando Protector Térmico SOS antes de cualquier herramienta de calor."
     ],
-    featuredImage: "assets/productos/20.png",
+    featuredImage: "assets/fotos/kit-divas-princess-gel.jpg",
     featuredFallback: "assets/products/kit-divas-princess-gel.jpg",
     featuredMockup: {
       type: "bottle",
@@ -425,7 +425,7 @@ const LINES = [
       "Aplicar el activo brasileño correspondiente respetando 1 cm desde el cuero cabelludo.",
       "Dejar actuar entre 30 y 45 minutos, secar completamente con cepillo y sellar con plancha en mechas finas."
     ],
-    featuredImage: "assets/products-png/kit-cera-fria-marroqui.png",
+    featuredImage: "assets/fotos/kit-cera-fria-marroqui.jpg",
     featuredFallback: "assets/products/kit-cera-fria-marroqui.jpg",
     featuredMockup: {
       type: "kit2",
@@ -449,7 +449,7 @@ const PRODUCTS = [
     name: "Ecoplastia Natural – 1 Litro",
     size: "1 Litro",
     subtitle: "Alisante profesional para cabellos naturales, afro y resistentes",
-    image: "assets/productos/1.png",
+    image: "assets/fotos/ecoplastia-natural-1l.jpg",
     fallbackImage: "assets/products/ecoplastia-natural-1l.jpg",
     mockup: {
       type: "bottle",
@@ -500,7 +500,7 @@ const PRODUCTS = [
     name: "Eco Plastia Blond – 1 Litro",
     size: "1 Litro",
     subtitle: "Alisante orgánico con efecto matiz para rubios y decolorados",
-    image: "assets/productos/4.png",
+    image: "assets/fotos/eco-plastia-blond-1l.jpg",
     fallbackImage: "assets/products/eco-plastia-blond.jpg",
     mockup: {
       type: "bottle",
@@ -551,7 +551,7 @@ const PRODUCTS = [
     name: "Keratina Luxy Gel – 1 Litro",
     size: "1 Litro · Paso 2",
     subtitle: "Alisante profesional con exclusiva textura en gel",
-    image: "assets/productos/9.png",
+    image: "assets/fotos/keratina-luxy-gel.jpg",
     fallbackImage: "assets/products/keratina-luxy-gel.jpg",
     mockup: {
       type: "bottle",
@@ -599,7 +599,7 @@ const PRODUCTS = [
     name: "Shampoo Hidratante Luxurio – 1 Litro",
     size: "1 Litro · Paso 1",
     subtitle: "Limpieza profunda + hidratación sin sensación de resequedad",
-    image: "assets/productos/12.png",
+    image: "assets/fotos/shampoo-hidratante-luxurio.jpg",
     fallbackImage: "assets/products/shampoo-hidratante-luxurio.jpg",
     mockup: {
       type: "bottle",
@@ -646,7 +646,7 @@ const PRODUCTS = [
     name: "Mascarilla Capilar Luxurio – 500 ml",
     size: "500 ml · Paso 3",
     subtitle: "Reconstrucción intensiva con efecto brillo espejo y activos orgánicos",
-    image: "assets/productos/11.png",
+    image: "assets/fotos/mascarilla-luxurio.jpg",
     fallbackImage: "assets/products/mascarilla-luxurio.jpg",
     mockup: {
       type: "jar",
@@ -696,7 +696,7 @@ const PRODUCTS = [
     name: "Termoprotector SOS – 250 ml",
     size: "250 ml · Uso Diario",
     subtitle: "Escudo térmico diario contra secadores y planchas",
-    image: "assets/productos/10.png",
+    image: "assets/fotos/termoprotector-sos.jpg",
     fallbackImage: "assets/products/termoprotector-sos.jpg",
     mockup: {
       type: "bottle",
@@ -744,7 +744,7 @@ const PRODUCTS = [
     name: "Keratina Sin Formol LAXL – 1 Litro",
     size: "1 Litro",
     subtitle: "Alisado profesional con ácido glioxílico libre de formol",
-    image: "assets/productos/16.png",
+    image: "assets/fotos/keratina-sin-formol-laxl.jpg",
     mockup: {
       type: "bottle",
       primary: "#0F172A",
@@ -791,7 +791,7 @@ const PRODUCTS = [
     name: "Shampoo Sin Sal LAXL – 1 Litro",
     size: "1 Litro",
     subtitle: "Enriquecido con aloe vera para uso pre y post alisado",
-    image: "assets/productos/15.png",
+    image: "assets/fotos/shampoo-sin-sal-laxl.jpg",
     mockup: {
       type: "bottle",
       primary: "#0284C7",
@@ -835,7 +835,7 @@ const PRODUCTS = [
     name: "Repolarizador Activador de Brillo LAXL – 500 ml",
     size: "500 ml",
     subtitle: "Tratamiento sin formol con pantenol, vitamina E, colágeno y seda",
-    image: "assets/productos/17.png",
+    image: "assets/fotos/repolarizador-laxl.jpg",
     fallbackImage: "assets/products/repolarizador-laxl.jpg",
     mockup: {
       type: "jar",
@@ -885,7 +885,7 @@ const PRODUCTS = [
     name: "Cristal Keratina – 1 Litro",
     size: "1 Litro",
     subtitle: "Keratina profesional con efecto brillo espejo y sedosidad extrema",
-    image: "assets/productos/21.png",
+    image: "assets/fotos/cristal-keratina.jpg",
     fallbackImage: "assets/products/cristal-keratina.jpg",
     mockup: {
       type: "bottle",
@@ -932,7 +932,7 @@ const PRODUCTS = [
     name: "Botox Alisante Capilar – 500 ml",
     size: "500 ml",
     subtitle: "Tratamiento con argán rejuvenecedor, restaurador y antifrizz",
-    image: "assets/productos/24.png",
+    image: "assets/fotos/botox-alisante.jpg",
     fallbackImage: "assets/products/botox-alisante.jpg",
     mockup: {
       type: "jar",
@@ -981,7 +981,7 @@ const PRODUCTS = [
     name: "Keratina de Argán – 1 Litro",
     size: "1 Litro",
     subtitle: "Keratina orgánica con colágeno y efecto Brillo de Oro",
-    image: "assets/productos/25.png",
+    image: "assets/fotos/keratina-argan.jpg",
     fallbackImage: "assets/products/keratina-argan.jpg",
     mockup: {
       type: "bottle",
@@ -1030,7 +1030,7 @@ const PRODUCTS = [
     name: "Elixir de Silicona y Aceite de Argán – 70 ml (Elixir Magic)",
     size: "70 ml",
     subtitle: "Modelante de puntas con aceite de seda y argán",
-    image: "assets/productos/28.png",
+    image: "assets/fotos/elixir-magic.jpg",
     fallbackImage: "assets/products/elixir-magic.jpg",
     mockup: {
       type: "elixir",
@@ -1077,7 +1077,7 @@ const PRODUCTS = [
     name: "Ampolla de Botox Cirugía Capilar",
     size: "Dosis Concentrada Express",
     subtitle: "Reconstrucción intensiva antifrizz e hidratación profunda",
-    image: "assets/productos/27.png",
+    image: "assets/fotos/ampolla-botox-cirugia.jpg",
     fallbackImage: "assets/products/ampolla-botox-cirugia.jpg",
     mockup: {
       type: "ampoule",
@@ -1132,7 +1132,7 @@ const KITS = [
     badge: "Alisado Completo · 3 Pasos",
     name: "Kit Completo Eco Plastia Natación",
     subtitle: "Sistema profesional de 1 Litro + Reparación Extrema",
-    image: "assets/productos/2.png",
+    image: "assets/fotos/kit-ecoplastia-natacion.jpg",
     fallbackImage: "assets/products/kit-ecoplastia-natacion.jpg",
     mockup: {
       type: "kit3",
@@ -1176,7 +1176,7 @@ const KITS = [
     badge: "Formato 300 ml · 3 Pasos",
     name: "Kit Eco Plástia Alisante 300 ml",
     subtitle: "Sistema práctico de 3 pasos para alisado natural",
-    image: "assets/productos/3.png",
+    image: "assets/fotos/kit-ecoplastia-300ml.jpg",
     fallbackImage: "assets/products/kit-ecoplastia-300ml.jpg",
     mockup: {
       type: "kit3",
@@ -1220,7 +1220,7 @@ const KITS = [
     badge: "Mantenimiento & Repolarización",
     name: "Kit de Postcuidado Ecoplastia",
     subtitle: "Limpieza controlada + repolarización nutritiva de salón",
-    image: "assets/products-png/kit-postcuidado-ecoplastia.png",
+    image: "assets/fotos/kit-postcuidado-ecoplastia.jpg",
     fallbackImage: "assets/products/kit-postcuidado-ecoplastia.jpg",
     mockup: {
       type: "kit2",
@@ -1263,7 +1263,7 @@ const KITS = [
     badge: "Alisado Completo · Rubios",
     name: "Kit de Eco Plastia Blond",
     subtitle: "Keratina orgánica con efecto matiz (1L + 1L + 500ml)",
-    image: "assets/productos/5.png",
+    image: "assets/fotos/kit-eco-plastia-blond.jpg",
     fallbackImage: "assets/products/kit-eco-plastia-blond.jpg",
     mockup: {
       type: "kit3",
@@ -1307,7 +1307,7 @@ const KITS = [
     badge: "Formato 300 ml · Efecto Matiz",
     name: "Kit Eco Plastia Blond 300 ml",
     subtitle: "Keratina orgánica efecto matiz en 3 pasos de 300 ml",
-    image: "assets/productos/6.png",
+    image: "assets/fotos/kit-eco-plastia-blond-300ml.jpg",
     fallbackImage: "assets/products/kit-eco-plastia-blond-300ml.jpg",
     mockup: {
       type: "kit3",
@@ -1351,7 +1351,7 @@ const KITS = [
     badge: "Postcuidado Rubios & Matiz",
     name: "Kit Postcuidado Matiz – Eco Plastia Blond",
     subtitle: "Mantenimiento profesional para conservar tu rubio liso y brillante",
-    image: "assets/products-png/kit-postcuidado-matiz-blond.png",
+    image: "assets/fotos/kit-postcuidado-matiz-blond.jpg",
     fallbackImage: "assets/products/kit-postcuidado-matiz-blond.jpg",
     mockup: {
       type: "kit2",
@@ -1394,7 +1394,7 @@ const KITS = [
     badge: "Kit Estrella · 5 Productos",
     name: "Kit Luxurio Profesional",
     subtitle: "Alisado en gel, reconstrucción, termoprotección y sellado en un solo kit",
-    image: "assets/productos/7.png",
+    image: "assets/fotos/kit-luxurio-profesional.jpg",
     fallbackImage: "assets/products/kit-luxurio-profesional.jpg",
     mockup: {
       type: "kit4",
@@ -1442,7 +1442,7 @@ const KITS = [
     badge: "Mantenimiento Post-Alisado",
     name: "Kit Pos Cuidado Luxurio",
     subtitle: "Conserva tu alisado impecable, hidratado y con brillo espejo",
-    image: "assets/productos/8.png",
+    image: "assets/fotos/kit-pos-cuidado-luxurio.jpg",
     fallbackImage: "assets/products/kit-pos-cuidado-luxurio.jpg",
     mockup: {
       type: "kit2",
@@ -1485,7 +1485,7 @@ const KITS = [
     badge: "0% Formol · Sistema Completo",
     name: "Kit de Keratina Orgánica LAXL",
     subtitle: "Alisado profesional sin formol con ácido glioxílico (1L + 1L + 500ml)",
-    image: "assets/productos/14.png",
+    image: "assets/fotos/kit-keratina-organica-laxl.jpg",
     mockup: {
       type: "kit3",
       colors: ["#0284C7", "#0F172A", "#F8FAFC"],
@@ -1528,7 +1528,7 @@ const KITS = [
     badge: "Medio Litro · Retiro Mismo Día",
     name: "Keratina Sin Formol 3 Pasos de Medio Litro",
     subtitle: "Aroma a vainilla y retiro el mismo día (500 ml c/u)",
-    image: "assets/productos/13.png",
+    image: "assets/fotos/kit-sin-formol-medio-litro.jpg",
     mockup: {
       type: "kit3",
       colors: ["#0284C7", "#1E293B", "#E0F2FE"],
@@ -1571,7 +1571,7 @@ const KITS = [
     badge: "Cuidado Pos Keratina",
     name: "Kit de Cuidado Pos Keratina LAXL",
     subtitle: "Limpieza sin sal + repolarización activadora de brillo",
-    image: "assets/productos/18.png",
+    image: "assets/fotos/kit-pos-keratina-laxl.jpg",
     mockup: {
       type: "kit2",
       colors: ["#0284C7", "#F8FAFC"],
@@ -1613,7 +1613,7 @@ const KITS = [
     badge: "Especial Niñas · 4 Productos",
     name: "Alisante en Gel para Niñas Divas Princess",
     subtitle: "Fórmula suave en gel con extracto de semilla de uva y protección SOS",
-    image: "assets/productos/20.png",
+    image: "assets/fotos/kit-divas-princess-gel.jpg",
     fallbackImage: "assets/products/kit-divas-princess-gel.jpg",
     mockup: {
       type: "kit4",
@@ -1659,7 +1659,7 @@ const KITS = [
     badge: "Mantenimiento Infantil",
     name: "Kit de Cuidado Especial para Niñas",
     subtitle: "Limpieza delicada + hidratación perfecta para peinados sin tirones",
-    image: "assets/productos/19.png",
+    image: "assets/fotos/kit-cuidado-especial-ninas.jpg",
     fallbackImage: "assets/products/kit-cuidado-especial-ninas.jpg",
     mockup: {
       type: "kit2",
@@ -1702,7 +1702,7 @@ const KITS = [
     badge: "Brillo Espejo · 3 Pasos",
     name: "Kit Promocional Keratina Cristal",
     subtitle: "Keratina Cristal 1L + Champú Sin Sal 1L + Repolarizador LAXL",
-    image: "assets/productos/23.png",
+    image: "assets/fotos/kit-promocional-cristal.jpg",
     fallbackImage: "assets/products/kit-promocional-cristal.jpg",
     mockup: {
       type: "kit3",
@@ -1746,7 +1746,7 @@ const KITS = [
     badge: "Alisado Intenso · Cabello Afro",
     name: "Kit de Keratina Cristal 1 Litro + Shampoo",
     subtitle: "Alisado intenso para cabello afro con brillo espejo",
-    image: "assets/productos/22.png",
+    image: "assets/fotos/kit-cristal-shampoo.jpg",
     fallbackImage: "assets/products/kit-cristal-shampoo.jpg",
     mockup: {
       type: "kit2",
@@ -1789,7 +1789,7 @@ const KITS = [
     badge: "Oro Líquido & Colágeno",
     name: "Kit Keratina de Argán",
     subtitle: "Limpieza con colágeno y argán + Keratina Hidrolizada Brillo de Oro",
-    image: "assets/productos/26.png",
+    image: "assets/fotos/kit-keratina-argan.jpg",
     fallbackImage: "assets/products/kit-keratina-argan.jpg",
     mockup: {
       type: "kit2",
@@ -1833,7 +1833,7 @@ const KITS = [
     badge: "Línea Brasileña · Alto Poder",
     name: "Kit de Cera Fría Marroquí",
     subtitle: "Alisado efectivo para cabellos afro, rizados, gruesos y procesados",
-    image: "assets/products-png/kit-cera-fria-marroqui.png",
+    image: "assets/fotos/kit-cera-fria-marroqui.jpg",
     fallbackImage: "assets/products/kit-cera-fria-marroqui.jpg",
     mockup: {
       type: "kit2",
@@ -1877,7 +1877,7 @@ const KITS = [
     badge: "Línea Brasileña · Revitalización",
     name: "Kit Células Madres",
     subtitle: "Revitalización, hidratación y rejuvenecimiento capilar (1L + 1L)",
-    image: "assets/products-png/kit-celulas-madres.png",
+    image: "assets/fotos/kit-celulas-madres.jpg",
     fallbackImage: "assets/products/kit-celulas-madres.jpg",
     mockup: {
       type: "kit2",
@@ -1921,7 +1921,7 @@ const KITS = [
     badge: "Línea Brasileña · Nutrición Cacao",
     name: "Kit Keratina de Chocolate",
     subtitle: "Alisado nutritivo y suavidad aterciopelada (1L + 1L)",
-    image: "assets/products-png/kit-keratina-chocolate.png",
+    image: "assets/fotos/kit-keratina-chocolate.jpg",
     fallbackImage: "assets/products/kit-keratina-chocolate.jpg",
     mockup: {
       type: "kit2",
@@ -1965,7 +1965,7 @@ const KITS = [
     badge: "Línea Brasileña · Reestructuración",
     name: "Kit de Cirugía Plástica Capilar",
     subtitle: "Hidratación profunda, reestructuración y control progresivo de frizz",
-    image: "assets/products-png/kit-cirugia-plastica.png",
+    image: "assets/fotos/kit-cirugia-plastica.jpg",
     fallbackImage: "assets/products/kit-cirugia-plastica.jpg",
     mockup: {
       type: "kit2",

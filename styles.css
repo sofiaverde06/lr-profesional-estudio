@@ -625,144 +625,8 @@ a {
 }
 
 /* ==========================================================================
-   SISTEMA 3D INTERACTIVO: LEVITACIÓN CONTINUA + GIRO 3D AL CLIC/TOCAR + DRAG
+   SISTEMA VISUAL DE FOTOGRAFÍA DE ESTUDIO (LIMPIO, NÍTIDO Y SIN GIROS)
    ========================================================================== */
-.bottle-3d-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  perspective: 1200px;
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y;
-  outline: none;
-}
-
-.bottle-3d-stage:focus-visible .spin-toggle-pill {
-  box-shadow: 0 0 0 2px var(--gold-champagne);
-}
-
-.bottle-3d-stage.is-modal-3d {
-  touch-action: none;
-}
-
-.bottle-3d-stage.is-dragging {
-  cursor: grabbing;
-}
-
-/* Capa de levitación continua (12px arriba/abajo, activa incluso girando) */
-.bottle-3d-levitate {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform-style: preserve-3d;
-  animation: levitate 4.4s ease-in-out infinite;
-  will-change: transform;
-}
-
-.bottle-3d-stage.is-dragging .bottle-3d-levitate {
-  animation-play-state: paused;
-}
-
-@keyframes levitate {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-13px);
-  }
-}
-
-/* Objeto 3D principal: rotación vertical suave al clic o inclinación manual al arrastrar */
-.bottle-3d-object {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px)) scale(var(--scale, 1));
-  transition: transform 0.65s var(--ease-luxury);
-  will-change: transform;
-}
-
-.bottle-3d-stage.is-spinning .bottle-3d-object {
-  animation: spin3DShowcase 6.8s ease-in-out infinite;
-  transition: none;
-}
-
-.bottle-3d-stage.is-dragging .bottle-3d-object {
-  animation: none;
-  transition: none;
-}
-
-/* Oscilación 3D escultórica en eje Y con profundidad (nunca desaparece de perfil plano) */
-@keyframes spin3DShowcase {
-  0% {
-    transform: rotateY(0deg) rotateX(0deg) translateZ(16px) scale(1.03);
-  }
-  25% {
-    transform: rotateY(38deg) rotateX(5deg) translateZ(26px) scale(1.05);
-  }
-  50% {
-    transform: rotateY(0deg) rotateX(-2deg) translateZ(18px) scale(1.03);
-  }
-  75% {
-    transform: rotateY(-38deg) rotateX(5deg) translateZ(26px) scale(1.05);
-  }
-  100% {
-    transform: rotateY(0deg) rotateX(0deg) translateZ(16px) scale(1.03);
-  }
-}
-
-/* Capa trasera de volumen/profundidad para evitar efecto plano al rotar */
-.bottle-3d-depth {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translateZ(-12px) scale(0.985);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
-}
-
-.bottle-3d-depth img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  filter: brightness(0.24) sepia(0.85) hue-rotate(8deg) saturate(1.8) blur(1.2px);
-}
-
-.bottle-3d-stage.is-spinning .bottle-3d-depth,
-.bottle-3d-stage.is-dragging .bottle-3d-depth {
-  opacity: 0.72;
-}
-
-.bottle-3d-body {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translateZ(16px);
-  transform-style: preserve-3d;
-}
-
 .visual-frame {
   position: relative;
   width: 100%;
@@ -779,19 +643,7 @@ a {
   width: auto;
   height: auto;
   object-fit: contain;
-  background: transparent;
-  pointer-events: none;
-  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.74));
-  transition: filter 0.35s ease;
-}
-
-.bottle-3d-stage.is-spinning .visual-frame img,
-.bottle-3d-stage.is-dragging .visual-frame img {
-  filter: drop-shadow(0 26px 38px rgba(0, 0, 0, 0.84)) drop-shadow(0 0 20px rgba(212, 175, 55, 0.22));
-}
-
-.visual-frame img.is-fallback-photo {
-  border-radius: 18px;
+  transition: transform 0.45s var(--ease-luxury);
 }
 
 .mockup-svg {
@@ -799,132 +651,7 @@ a {
   height: 100%;
   max-width: 260px;
   max-height: 260px;
-  pointer-events: none;
-  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.72));
-}
-
-/* Brillo dorado especular (sheen) que recorre el envase al girar */
-.bottle-3d-sheen {
-  position: absolute;
-  inset: 6% 14%;
-  z-index: 4;
-  border-radius: 40%;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 24%,
-    rgba(255, 245, 210, 0.36) 46%,
-    rgba(212, 175, 55, 0.28) 54%,
-    transparent 74%
-  );
-  background-size: 240% 100%;
-  mix-blend-mode: screen;
-  filter: blur(8px);
-  transform: translateZ(34px);
-  transition: opacity 0.35s ease;
-}
-
-.bottle-3d-stage.is-spinning .bottle-3d-sheen {
-  opacity: 0.92;
-  animation: goldSheenSweep 3.4s ease-in-out infinite;
-}
-
-@keyframes goldSheenSweep {
-  0% { background-position: 130% 0%; }
-  50% { background-position: -30% 0%; }
-  100% { background-position: 130% 0%; }
-}
-
-/* Brillo especular interactivo al arrastrar manualmente */
-.bottle-3d-glare {
-  position: absolute;
-  inset: 8%;
-  z-index: 5;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: var(--glare-opacity, 0);
-  background: radial-gradient(
-    circle at var(--glare-x, 50%) var(--glare-y, 35%),
-    rgba(255, 246, 214, 0.48) 0%,
-    rgba(212, 175, 55, 0.24) 30%,
-    transparent 65%
-  );
-  mix-blend-mode: screen;
-  filter: blur(10px);
-  transform: translateZ(42px);
-  transition: opacity 0.3s ease;
-}
-
-/* Sombra ovalada sincronizada con la levitación y el giro */
-.bottle-3d-shadow {
-  position: absolute;
-  bottom: 6px;
-  left: 50%;
-  width: 54%;
-  height: 18px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.34) 48%, transparent 75%);
-  filter: blur(6px);
-  pointer-events: none;
-  transform: translateX(calc(-50% + var(--shadow-x, 0px))) scale(var(--shadow-scale, 1));
-  animation: levitateShadow 4.4s ease-in-out infinite;
-}
-
-.bottle-3d-stage.is-dragging .bottle-3d-shadow {
-  animation: none;
-  transition: transform 0.08s linear;
-}
-
-@keyframes levitateShadow {
-  0%, 100% {
-    transform: translateX(calc(-50% + var(--shadow-x, 0px))) scale(1);
-    opacity: 0.9;
-  }
-  50% {
-    transform: translateX(calc(-50% + var(--shadow-x, 0px))) scale(0.8);
-    opacity: 0.48;
-  }
-}
-
-/* Indicador dorado sutil: "↻ Toca para girar" / "⏸ Pausar" */
-.spin-toggle-pill {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  z-index: 8;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(9, 9, 11, 0.86);
-  border: 1px solid rgba(212, 175, 55, 0.38);
-  color: var(--gold-champagne);
-  font-size: 0.69rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  pointer-events: none;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-
-.bottle-3d-stage:hover .spin-toggle-pill {
-  border-color: var(--gold-champagne);
-  transform: translateY(-1px);
-}
-
-.bottle-3d-stage.is-spinning .spin-toggle-pill {
-  background: var(--gold-gradient);
-  color: #09090B;
-  border-color: var(--gold-champagne);
-  font-weight: 700;
-}
-
-.bottle-3d-stage.is-modal-3d .spin-toggle-pill {
-  bottom: auto;
-  top: 10px;
-  right: 10px;
+  transition: transform 0.45s var(--ease-luxury);
 }
 
 /* ==========================================================================
@@ -1041,15 +768,32 @@ a {
 .hero-floating-stage {
   position: relative;
   z-index: 2;
-  width: min(370px, 82vw);
-  height: 335px;
+  width: min(350px, 82vw);
+  height: 365px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: #FFFFFF;
+  border-radius: 26px;
+  border: 2px solid rgba(212, 175, 55, 0.48);
+  padding: 18px;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72), 0 0 40px rgba(212, 175, 55, 0.16);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-luxury), border-color 0.35s ease;
+}
+
+.hero-floating-stage:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-champagne);
 }
 
 .hero-floating-stage .visual-frame img {
-  max-height: 305px;
+  max-height: 325px;
+}
+
+.hero-floating-stage:hover .visual-frame img {
+  transform: scale(1.035);
 }
 
 .hero-stage-caption {
@@ -1302,41 +1046,41 @@ a {
   align-items: center;
   justify-content: center;
   min-height: 410px;
-  border-radius: 20px;
-  background: radial-gradient(circle at 50% 50%, rgba(20, 20, 26, 0.9) 0%, #09090B 100%);
-  border: 1px solid rgba(212, 175, 55, 0.16);
-  overflow: visible;
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(212, 175, 55, 0.38);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* Brillo radial MUY sutil estrictamente detrás del envase */
+.flagship-visual-col:hover {
+  border-color: var(--gold-champagne);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.58), 0 0 28px rgba(212, 175, 55, 0.18);
+}
+
+.flagship-visual-col:hover .visual-frame img {
+  transform: scale(1.035);
+}
+
 .studio-halo {
-  position: absolute;
-  width: 72%;
-  height: 72%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--line-rgb), 0.24) 0%, rgba(212, 175, 55, 0.1) 48%, transparent 72%);
-  filter: blur(28px);
-  pointer-events: none;
-  transition: transform 0.55s var(--ease-luxury);
-}
-
-.flagship-visual-col:hover .studio-halo {
-  transform: scale(1.1);
+  display: none;
 }
 
 .flagship-stage {
   position: relative;
   z-index: 2;
   width: 100%;
-  height: 390px;
+  height: 400px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  padding: 20px;
 }
 
 .flagship-stage .visual-frame img {
-  max-height: 345px;
+  max-height: 360px;
 }
 
 .flagship-size-tag {
@@ -1488,42 +1232,41 @@ a {
 
 .bento-visual-stage {
   position: relative;
-  height: 275px;
+  height: 295px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 18px;
-  background: radial-gradient(circle at 50% 52%, rgba(18, 18, 24, 0.95) 0%, #09090B 100%);
-  border: 1px solid rgba(212, 175, 55, 0.14);
+  background: #FFFFFF;
+  border: 1.5px solid rgba(212, 175, 55, 0.32);
   padding: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.35s ease;
+}
+
+.bento-tile:hover .bento-visual-stage {
+  border-color: var(--gold-champagne);
+}
+
+.bento-tile:hover .bento-visual-stage .visual-frame img {
+  transform: scale(1.04);
 }
 
 .bento-tile.is-wide .bento-visual-stage {
-  height: 325px;
+  height: 345px;
 }
 
-/* Halo radial sutil SOLO detrás del envase */
 .bento-visual-glow {
-  position: absolute;
-  width: 210px;
-  height: 210px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--card-rgb, var(--line-rgb)), 0.26) 0%, rgba(212, 175, 55, 0.08) 50%, transparent 72%);
-  filter: blur(24px);
-  pointer-events: none;
-  transition: transform 0.5s var(--ease-luxury);
-}
-
-.bento-tile:hover .bento-visual-glow {
-  transform: scale(1.14);
+  display: none;
 }
 
 .bento-visual-stage .visual-frame img {
-  max-height: 230px;
+  max-height: 260px;
 }
 
 .bento-tile.is-wide .bento-visual-stage .visual-frame img {
-  max-height: 280px;
+  max-height: 310px;
 }
 
 .bento-size-badge {
@@ -1956,18 +1699,29 @@ a {
 .kit-visual-stage {
   position: relative;
   z-index: 2;
-  height: 230px;
+  height: 255px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 18px;
-  background: radial-gradient(circle at 50% 50%, rgba(var(--kit-rgb), 0.18) 0%, #09090B 72%);
-  border: 1px solid rgba(212, 175, 55, 0.14);
+  background: #FFFFFF;
+  border: 1.5px solid rgba(212, 175, 55, 0.32);
   padding: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.35s ease;
+}
+
+.kit-card:hover .kit-visual-stage {
+  border-color: var(--gold-champagne);
+}
+
+.kit-card:hover .kit-visual-stage .visual-frame img {
+  transform: scale(1.04);
 }
 
 .kit-visual-stage .visual-frame img {
-  max-height: 196px;
+  max-height: 225px;
 }
 
 .kit-body {
@@ -2196,28 +1950,23 @@ a {
 
 .diag-result-stage {
   position: relative;
-  height: 320px;
+  height: 330px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 20px;
-  background: radial-gradient(circle at 50% 50%, rgba(20, 20, 26, 0.9) 0%, #09090B 100%);
-  border: 1px solid rgba(212, 175, 55, 0.2);
-  padding: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(212, 175, 55, 0.38);
+  padding: 18px;
+  overflow: hidden;
 }
 
 .diag-result-halo {
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--ch-rgb), 0.26) 0%, rgba(212, 175, 55, 0.12) 48%, transparent 72%);
-  filter: blur(24px);
-  pointer-events: none;
+  display: none;
 }
 
 .diag-result-stage .visual-frame img {
-  max-height: 270px;
+  max-height: 290px;
 }
 
 .diag-result-badge {
@@ -2668,62 +2417,18 @@ a {
 .modal-visual-stage {
   position: relative;
   border-radius: 22px;
-  padding: 26px 20px 44px;
-  min-height: 340px;
+  padding: 20px;
+  min-height: 330px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 45%, rgba(var(--modal-rgb, 212, 175, 55), 0.22) 0%, #09090B 74%);
-  border: 1px solid rgba(212, 175, 55, 0.26);
-  overflow: visible;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(212, 175, 55, 0.42);
+  overflow: hidden;
 }
 
 .modal-visual-stage .visual-frame img {
-  max-height: 270px;
-}
-
-.modal-3d-controls {
-  position: absolute;
-  bottom: 12px;
-  left: 14px;
-  right: 14px;
-  z-index: 8;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  pointer-events: none;
-}
-
-.modal-3d-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  background: rgba(9, 9, 11, 0.85);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  color: var(--gold-champagne);
-  font-size: 0.7rem;
-  font-weight: 600;
-}
-
-.modal-3d-reset {
-  pointer-events: auto;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  background: rgba(212, 175, 55, 0.16);
-  border: 1px solid rgba(212, 175, 55, 0.42);
-  color: #FFFFFF;
-  font-size: 0.7rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.modal-3d-reset:hover {
-  background: var(--gold-gradient);
-  color: #09090B;
+  max-height: 295px;
 }
 
 .modal-specs-card {
@@ -3020,12 +2725,6 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .bottle-3d-levitate,
-  .bottle-3d-object,
-  .bottle-3d-shadow,
-  .bottle-3d-sheen {
-    animation: none !important;
   }
   .reveal {
     opacity: 1;
