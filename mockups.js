@@ -55,11 +55,11 @@ function renderBottleSVG(cfg, uid) {
     <!-- Label -->
     <rect x="102" y="102" width="76" height="134" rx="8" fill="${labelBg}" stroke="${accent}" stroke-width="1.2" stroke-opacity="0.75"/>
     <line x1="115" y1="134" x2="165" y2="134" stroke="${accent}" stroke-width="1.4"/>
-    <text x="140" y="124" text-anchor="middle" fill="${accent}" font-family="Inter, -apple-system, sans-serif" font-weight="700" font-size="13" letter-spacing="2.5">${brand}</text>
-    <text x="140" y="160" text-anchor="middle" fill="${labelText}" font-family="Inter, -apple-system, sans-serif" font-weight="700" font-size="10.2" letter-spacing="0.8">${title}</text>
+    <text x="140" y="124" text-anchor="middle" fill="${accent}" font-family="Poppins, sans-serif" font-weight="700" font-size="13" letter-spacing="2.5">${brand}</text>
+    <text x="140" y="160" text-anchor="middle" fill="${labelText}" font-family="Poppins, sans-serif" font-weight="700" font-size="10.2" letter-spacing="0.8">${title}</text>
     <rect x="114" y="173" width="52" height="16" rx="8" fill="${accent}" opacity="0.22"/>
-    <text x="140" y="184" text-anchor="middle" fill="${labelText}" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="6.1" letter-spacing="0.5">${subtitle}</text>
-    <text x="140" y="218" text-anchor="middle" fill="${accent}" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="5.6" letter-spacing="1.2">LR PROFESIONAL</text>
+    <text x="140" y="184" text-anchor="middle" fill="${labelText}" font-family="Poppins, sans-serif" font-weight="600" font-size="6.1" letter-spacing="0.5">${subtitle}</text>
+    <text x="140" y="218" text-anchor="middle" fill="${accent}" font-family="Poppins, sans-serif" font-weight="600" font-size="5.6" letter-spacing="1.2">LR PROFESIONAL</text>
   </svg>`;
 }
 
@@ -92,9 +92,9 @@ function renderJarSVG(cfg, uid) {
     <rect x="81" y="122" width="13" height="98" rx="6" fill="#FFFFFF" opacity="0.18"/>
     <!-- Band Label -->
     <rect x="72" y="138" width="136" height="74" fill="${labelBg}" stroke="${accent}" stroke-width="1.3"/>
-    <text x="140" y="158" text-anchor="middle" fill="${accent}" font-family="Inter, -apple-system, sans-serif" font-weight="700" font-size="11.5" letter-spacing="2.8">${brand}</text>
-    <text x="140" y="180" text-anchor="middle" fill="${labelText}" font-family="Inter, -apple-system, sans-serif" font-weight="800" font-size="14" letter-spacing="1.2">${title}</text>
-    <text x="140" y="198" text-anchor="middle" fill="${accent}" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="6.8" letter-spacing="0.8">${subtitle}</text>
+    <text x="140" y="158" text-anchor="middle" fill="${accent}" font-family="Poppins, sans-serif" font-weight="700" font-size="11.5" letter-spacing="2.8">${brand}</text>
+    <text x="140" y="180" text-anchor="middle" fill="${labelText}" font-family="Poppins, sans-serif" font-weight="800" font-size="14" letter-spacing="1.2">${title}</text>
+    <text x="140" y="198" text-anchor="middle" fill="${accent}" font-family="Poppins, sans-serif" font-weight="600" font-size="6.8" letter-spacing="0.8">${subtitle}</text>
   </svg>`;
 }
 
@@ -114,10 +114,10 @@ function renderElixirSVG(cfg, uid) {
     <rect x="120" y="66" width="40" height="24" rx="4" fill="${cap}"/>
     <rect x="108" y="90" width="64" height="152" rx="14" fill="url(#elx_${uid})"/>
     <rect x="115" y="98" width="9" height="134" rx="4" fill="#FFFFFF" opacity="0.34"/>
-    <text x="140" y="154" text-anchor="middle" fill="#111827" font-family="Inter, -apple-system, sans-serif" font-weight="700" font-size="15" letter-spacing="2.8">ELIXIR</text>
-    <text x="140" y="174" text-anchor="middle" fill="#111827" font-family="Inter, -apple-system, sans-serif" font-weight="800" font-size="10.5" letter-spacing="2">${title}</text>
+    <text x="140" y="154" text-anchor="middle" fill="#111827" font-family="Poppins, sans-serif" font-weight="700" font-size="15" letter-spacing="2.8">ELIXIR</text>
+    <text x="140" y="174" text-anchor="middle" fill="#111827" font-family="Poppins, sans-serif" font-weight="800" font-size="10.5" letter-spacing="2">${title}</text>
     <line x1="120" y1="186" x2="160" y2="186" stroke="#111827" stroke-width="1"/>
-    <text x="140" y="201" text-anchor="middle" fill="#111827" font-family="Inter, -apple-system, sans-serif" font-weight="700" font-size="6.6" letter-spacing="0.8">${subtitle}</text>
+    <text x="140" y="201" text-anchor="middle" fill="#111827" font-family="Poppins, sans-serif" font-weight="700" font-size="6.6" letter-spacing="0.8">${subtitle}</text>
   </svg>`;
 }
 
@@ -134,9 +134,9 @@ function renderAmpouleSVG(cfg) {
     <g transform="translate(22, 0) rotate(5 140 150)">
       <path d="M126 42 L154 42 L149 80 L162 108 L162 228 C162 236 154 240 140 240 C126 240 118 236 118 228 L118 108 L131 80 Z" fill="${secondary}"/>
       <rect x="121" y="126" width="38" height="84" rx="5" fill="#FFF7ED" stroke="${primary}" stroke-width="1.2"/>
-      <text x="140" y="152" text-anchor="middle" fill="${primary}" font-family="Inter, -apple-system, sans-serif" font-weight="800" font-size="7.5" letter-spacing="0.8">BOTOX</text>
-      <text x="140" y="167" text-anchor="middle" fill="#111827" font-family="Inter, -apple-system, sans-serif" font-weight="700" font-size="6.4">CIRUGÍA</text>
-      <text x="140" y="179" text-anchor="middle" fill="#111827" font-family="Inter, -apple-system, sans-serif" font-weight="700" font-size="6.4">CAPILAR</text>
+      <text x="140" y="152" text-anchor="middle" fill="${primary}" font-family="Poppins, sans-serif" font-weight="800" font-size="7.5" letter-spacing="0.8">BOTOX</text>
+      <text x="140" y="167" text-anchor="middle" fill="#111827" font-family="Poppins, sans-serif" font-weight="700" font-size="6.4">CIRUGÍA</text>
+      <text x="140" y="179" text-anchor="middle" fill="#111827" font-family="Poppins, sans-serif" font-weight="700" font-size="6.4">CAPILAR</text>
     </g>
   </svg>`;
 }
@@ -154,7 +154,7 @@ function miniBottle(x, y, w, h, fill, accent, label, isJar = false) {
         <rect x="${x}" y="${y + 16}" width="${w}" height="${h - 16}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>
         <rect x="${x + 5}" y="${y + 22}" width="7" height="${h - 32}" rx="3" fill="#FFFFFF" opacity="0.22"/>
         <rect x="${x + 4}" y="${y + h * 0.42}" width="${w - 8}" height="32" rx="4" fill="${isLight ? "#0F172A" : "rgba(15,23,42,0.74)"}"/>
-        <text x="${cx}" y="${y + h * 0.42 + 19}" text-anchor="middle" fill="#FFFFFF" font-family="Inter, -apple-system, sans-serif" font-weight="700" font-size="6.1" letter-spacing="0.4">${label}</text>
+        <text x="${cx}" y="${y + h * 0.42 + 19}" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-weight="700" font-size="6.1" letter-spacing="0.4">${label}</text>
       </g>`;
   }
   return `
@@ -163,8 +163,8 @@ function miniBottle(x, y, w, h, fill, accent, label, isJar = false) {
       <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>
       <rect x="${x + 6}" y="${y + 10}" width="6" height="${h - 24}" rx="3" fill="#FFFFFF" opacity="0.24"/>
       <rect x="${x + 5}" y="${y + h * 0.28}" width="${w - 10}" height="${h * 0.44}" rx="5" fill="${isLight ? "rgba(15,23,42,0.06)" : "rgba(15,23,42,0.48)"}" stroke="${accent}" stroke-opacity="0.55"/>
-      <text x="${cx}" y="${y + h * 0.48}" text-anchor="middle" fill="${textFill}" font-family="Inter, -apple-system, sans-serif" font-weight="800" font-size="10" letter-spacing="1.4">LR</text>
-      <text x="${cx}" y="${y + h * 0.61}" text-anchor="middle" fill="${textFill}" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="5.4" letter-spacing="0.3">${label}</text>
+      <text x="${cx}" y="${y + h * 0.48}" text-anchor="middle" fill="${textFill}" font-family="Poppins, sans-serif" font-weight="800" font-size="10" letter-spacing="1.4">LR</text>
+      <text x="${cx}" y="${y + h * 0.61}" text-anchor="middle" fill="${textFill}" font-family="Poppins, sans-serif" font-weight="600" font-size="5.4" letter-spacing="0.3">${label}</text>
     </g>`;
 }
 
@@ -247,23 +247,46 @@ window.handleVisualError = function (imgEl) {
 };
 
 function renderItemVisual(item, uidSuffix = "") {
-  if (item.image) {
-    const fbAttr = item.fallbackImage ? `data-fallback="${item.fallbackImage}"` : "";
-    return `
-      <div class="visual-frame has-photo">
-        <img
-          src="${item.image}"
-          alt="${item.name}"
-          loading="lazy"
-          decoding="async"
-          data-item-id="${item.id || ""}"
-          ${fbAttr}
-          onerror="window.handleVisualError(this)"
-        />
-      </div>`;
-  }
+  const isModal = uidSuffix === "modal";
+  const innerMedia = item.image
+    ? `<img
+         src="${item.image}"
+         alt="${item.name}"
+         loading="${isModal ? "eager" : "lazy"}"
+         decoding="async"
+         draggable="false"
+         data-item-id="${item.id || ""}"
+         ${item.fallbackImage ? `data-fallback="${item.fallbackImage}"` : ""}
+         onerror="window.handleVisualError(this)"
+       />`
+    : buildMockupMarkup(item, uidSuffix);
+
+  const depthLayer = item.image
+    ? `<div class="bottle-3d-depth" aria-hidden="true">
+         <img src="${item.image}" alt="" draggable="false" loading="${isModal ? "eager" : "lazy"}" />
+       </div>`
+    : "";
+
   return `
-    <div class="visual-frame has-mockup">
-      ${buildMockupMarkup(item, uidSuffix)}
+    <div
+      class="bottle-3d-stage ${isModal ? "is-modal-3d" : ""}"
+      data-3d-stage="${isModal ? "modal" : "card"}"
+      role="button"
+      tabindex="0"
+      aria-pressed="false"
+      aria-label="Girar o pausar envase 3D de ${item.name}"
+    >
+      <div class="bottle-3d-levitate">
+        <div class="bottle-3d-object">
+          ${depthLayer}
+          <div class="visual-frame ${item.image ? "has-photo" : "has-mockup"} bottle-3d-body">
+            ${innerMedia}
+          </div>
+          <div class="bottle-3d-sheen" aria-hidden="true"></div>
+          <div class="bottle-3d-glare" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="bottle-3d-shadow" aria-hidden="true"></div>
+      <span class="spin-toggle-pill" aria-hidden="true">↻ Toca para girar</span>
     </div>`;
 }

@@ -84,14 +84,6 @@
     }
 
     document.getElementById("heroJumpBtn").addEventListener("click", jumpToCurrentHeroLine);
-    const stageEl = document.getElementById("heroStage");
-    stageEl.addEventListener("click", jumpToCurrentHeroLine);
-    stageEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        jumpToCurrentHeroLine();
-      }
-    });
 
     const heroSection = document.getElementById("inicio");
     heroSection.addEventListener("mouseenter", stopHeroAutoplay);
@@ -249,7 +241,7 @@
         <div class="apple-container">
           <div class="module-header ${isFullFlagship ? "" : "centered"} reveal">
             <div class="line-kicker-row">
-              <span class="line-index-pill">Línea ${line.number}</span>
+              <span class="line-index-pill"><span class="line-color-dot" aria-hidden="true"></span>Línea ${line.number}</span>
               <span class="line-badge-text">${line.badge}</span>
             </div>
             <h2 class="module-title">${line.name}</h2>
@@ -288,10 +280,6 @@
         section.style.setProperty("--line-primary", st.primary);
         section.style.setProperty("--line-secondary", st.secondary);
         section.style.setProperty("--line-rgb", st.rgb);
-        section.style.setProperty(
-          "--line-studio-bg",
-          `radial-gradient(ellipse at 50% 0%, rgba(${st.rgb}, 0.25) 0%, rgba(${st.rgb}, 0.08) 48%, #09090D 84%)`
-        );
 
         section.querySelectorAll(".bento-tile").forEach((tile) => {
           tile.classList.toggle("is-highlighted", tile.dataset.itemCard === st.kitId);
@@ -304,9 +292,6 @@
   }
 
   function renderFullFlagshipTile(item, line, reversed = false) {
-    const isDark = line.theme.isDark;
-    const outlineBtnClass = isDark ? "btn-pill-outline-light" : "btn-pill-outline-dark";
-
     return `
     <article
       class="flagship-split ${reversed ? "reversed" : ""} reveal"
@@ -344,15 +329,14 @@
         </div>
 
         <div class="card-cta-row">
-          <button class="btn-pill ${outlineBtnClass}" data-open-item="${item.id}" data-open-tab="uso">
+          <button class="btn-pill btn-pill-outline-gold" data-open-item="${item.id}" data-open-tab="uso">
             <span>Ver modo de uso</span>
           </button>
           <a
             href="${getWhatsAppUrl(item.name)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-pill btn-pill-accent"
-            style="--btn-accent: ${line.theme.primary}; --btn-rgb: ${line.theme.rgb};"
+            class="btn-pill btn-pill-gold"
           >
             ${UI_ICONS.whatsapp}
             <span>Consultar por WhatsApp</span>
@@ -360,7 +344,7 @@
         </div>
       </div>
 
-      <div class="flagship-visual-col" data-open-item="${item.id}" data-open-tab="beneficios" role="button" tabindex="0" aria-label="Ver detalles de ${item.name}">
+      <div class="flagship-visual-col">
         <span class="flagship-size-tag">${item.size}</span>
         <div class="studio-halo" aria-hidden="true"></div>
         <div class="flagship-stage">
@@ -381,8 +365,6 @@
       rgb = line.subThemes[item.subThemeKey].rgb;
     }
 
-    const isDark = line.theme.isDark;
-    const outlineBtnClass = isDark ? "btn-pill-outline-light" : "btn-pill-outline-dark";
     const sizeLabel = item.kind === "kit" ? item.badge : item.size;
 
     return `
@@ -391,8 +373,8 @@
       data-item-card="${item.id}"
       style="--card-accent: ${accent}; --card-secondary: ${secondary}; --card-rgb: ${rgb};"
     >
-      <div class="bento-visual-stage" data-open-item="${item.id}" data-open-tab="beneficios" role="button" tabindex="0" aria-label="Ver detalles de ${item.name}">
-        <span class="bento-size-badge">${sizeLabel}</span>
+      <div class="bento-visual-stage">
+        <span class="bento-size-badge"><span class="line-color-dot" style="background:${accent}; box-shadow: 0 0 8px rgba(${rgb},0.9);"></span>${sizeLabel}</span>
         <div class="bento-visual-glow" aria-hidden="true"></div>
         ${renderItemVisual(item, "bento")}
       </div>
@@ -432,15 +414,14 @@
         </div>
 
         <div class="card-cta-row">
-          <button class="btn-pill btn-pill-sm ${outlineBtnClass}" data-open-item="${item.id}" data-open-tab="uso">
+          <button class="btn-pill btn-pill-sm btn-pill-outline-gold" data-open-item="${item.id}" data-open-tab="uso">
             <span>Ver modo de uso</span>
           </button>
           <a
             href="${getWhatsAppUrl(item.name)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-pill btn-pill-sm btn-pill-accent"
-            style="--btn-accent: ${accent}; --btn-rgb: ${rgb};"
+            class="btn-pill btn-pill-sm btn-pill-gold"
           >
             ${UI_ICONS.whatsapp}
             <span>Consultar por WhatsApp</span>
@@ -560,11 +541,11 @@
         >
           <div>
             <div class="kit-top-meta">
-              <span class="kit-line-tag">${line.shortName} · ${kit.badge}</span>
+              <span class="kit-line-tag"><span class="kit-color-dot" aria-hidden="true"></span>${line.shortName} · ${kit.badge}</span>
               <span class="kit-num-pill">${String(kit.number).padStart(2, "0")}/20</span>
             </div>
 
-            <div class="kit-visual-stage" data-open-item="${kit.id}" data-open-tab="uso" role="button" tabindex="0" aria-label="Ver modo de uso de ${kit.name}">
+            <div class="kit-visual-stage">
               ${renderItemVisual(kit, "kit")}
             </div>
           </div>
@@ -589,15 +570,14 @@
           </div>
 
           <div class="kit-actions">
-            <button class="btn-pill btn-pill-sm btn-pill-outline-dark" data-open-item="${kit.id}" data-open-tab="uso">
+            <button class="btn-pill btn-pill-sm btn-pill-outline-gold" data-open-item="${kit.id}" data-open-tab="uso">
               <span>Ver modo de uso</span>
             </button>
             <a
               href="${getWhatsAppUrl(kit.name)}"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-pill btn-pill-sm btn-pill-accent"
-              style="--btn-accent: ${primary}; --btn-rgb: ${rgb};"
+              class="btn-pill btn-pill-sm btn-pill-gold"
             >
               ${UI_ICONS.whatsapp}
               <span>Consultar por WhatsApp</span>
@@ -754,13 +734,12 @@
                 href="${getWhatsAppUrl(rec.name, `Mi diagnóstico capilar es: ${hairLabel} y busco ${goalLabel}`)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-pill btn-pill-accent"
-                style="--btn-accent: ${accent}; --btn-rgb: ${rgb};"
+                class="btn-pill btn-pill-gold"
               >
                 ${UI_ICONS.whatsapp}
                 <span>Consultar por WhatsApp</span>
               </a>
-              <button class="btn-pill btn-pill-outline-dark" data-open-item="${rec.id}" data-open-tab="uso">
+              <button class="btn-pill btn-pill-outline-gold" data-open-item="${rec.id}" data-open-tab="uso">
                 <span>Ver modo de uso completo</span>
               </button>
               <button class="diag-restart-link" id="quizRestartBtn">Repetir diagnóstico</button>
@@ -810,10 +789,10 @@
       </div>
 
       <div class="diag-nav-row">
-        <button class="btn-pill btn-pill-sm btn-pill-outline-dark" id="quizBackBtn" ${quizState.step === 1 ? 'disabled style="opacity:0.35;pointer-events:none;"' : ""}>
+        <button class="btn-pill btn-pill-sm btn-pill-outline-gold" id="quizBackBtn" ${quizState.step === 1 ? 'disabled style="opacity:0.35;pointer-events:none;"' : ""}>
           ← Anterior
         </button>
-        <button class="btn-pill btn-pill-sm btn-pill-accent" id="quizNextBtn" ${!selectedVal ? 'disabled style="opacity:0.4;pointer-events:none;"' : ""}>
+        <button class="btn-pill btn-pill-sm btn-pill-gold" id="quizNextBtn" ${!selectedVal ? 'disabled style="opacity:0.4;pointer-events:none;"' : ""}>
           ${quizState.step === 3 ? "Ver mi recomendación" : "Siguiente →"}
         </button>
       </div>
@@ -915,13 +894,12 @@
             href="${getWhatsAppUrl(`asesoría sobre ${guide.title}`)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-pill btn-pill-accent"
-            style="--btn-accent: ${line.theme.primary}; --btn-rgb: ${line.theme.rgb};"
+            class="btn-pill btn-pill-gold"
           >
             ${UI_ICONS.whatsapp}
             <span>Consultar por WhatsApp</span>
           </a>
-          <a href="#linea-${guide.recommendedLineId}" class="btn-pill btn-pill-outline-dark" id="guideJumpLineBtn">
+          <a href="#linea-${guide.recommendedLineId}" class="btn-pill btn-pill-outline-gold" id="guideJumpLineBtn">
             <span>Ver línea recomendada</span>
           </a>
         </div>
@@ -930,6 +908,14 @@
 
     const jumpBtn = document.getElementById("guideJumpLineBtn");
     if (jumpBtn) jumpBtn.addEventListener("click", closeModal);
+    const reset3DBtn = document.getElementById("modal3DResetBtn");
+    if (reset3DBtn) {
+      reset3DBtn.addEventListener("click", () => {
+        const modalStage = document.querySelector("#modal3DStageWrap .bottle-3d-stage");
+        if (modalStage) resetBottle3D(modalStage);
+      });
+    }
+
     showModal();
   }
 
@@ -962,21 +948,25 @@
     document.getElementById("modalBody").innerHTML = `
       <div class="modal-product-grid">
         <div class="modal-stage-col">
-          <div class="modal-visual-stage">
+          <div class="modal-visual-stage" id="modal3DStageWrap">
             ${renderItemVisual(item, "modal")}
+            <div class="modal-3d-controls">
+              <span class="modal-3d-badge">✦ Toca para girar o arrastra para inclinar</span>
+              <button type="button" class="modal-3d-reset" id="modal3DResetBtn">Centrar</button>
+            </div>
           </div>
 
           <div class="modal-specs-card">
             <div>
-              <div class="spec-label" style="--card-accent: ${primary};">Cabello ideal</div>
-              <div class="spec-value" style="color:#1D1D1F;">${item.idealHair}</div>
+              <div class="spec-label">Cabello ideal</div>
+              <div class="spec-value">${item.idealHair}</div>
             </div>
 
             ${
               item.contents
                 ? `<div>
-                     <div class="spec-label" style="--card-accent: ${primary};">Qué incluye este kit</div>
-                     <ul class="kit-includes-list" style="--kit-primary: ${primary};">
+                     <div class="spec-label">Qué incluye este kit</div>
+                     <ul class="kit-includes-list">
                        ${item.contents.map((c) => `<li>${UI_ICONS.check}<span>${c}</span></li>`).join("")}
                      </ul>
                    </div>`
@@ -984,14 +974,9 @@
             }
 
             <div>
-              <div class="spec-label" style="--card-accent: ${primary};">Activos clave</div>
+              <div class="spec-label">Activos clave</div>
               <div class="actives-row">
-                ${item.actives
-                  .map(
-                    (a) =>
-                      `<span class="active-chip" style="color:#1D1D1F; background: rgba(${rgb}, 0.1); border-color: rgba(${rgb}, 0.22);">${a}</span>`
-                  )
-                  .join("")}
+                ${item.actives.map((a) => `<span class="active-chip">${a}</span>`).join("")}
               </div>
             </div>
           </div>
@@ -1025,8 +1010,7 @@
               href="${getWhatsAppUrl(item.name)}"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-pill btn-pill-accent"
-              style="--btn-accent: ${primary}; --btn-rgb: ${rgb};"
+              class="btn-pill btn-pill-gold"
             >
               ${UI_ICONS.whatsapp}
               <span>Consultar por WhatsApp</span>
@@ -1068,6 +1052,14 @@
         renderTab(btn.dataset.modalTab);
       });
     });
+
+    const reset3DBtn = document.getElementById("modal3DResetBtn");
+    if (reset3DBtn) {
+      reset3DBtn.addEventListener("click", () => {
+        const modalStage = document.querySelector("#modal3DStageWrap .bottle-3d-stage");
+        if (modalStage) resetBottle3D(modalStage);
+      });
+    }
 
     showModal();
   }
@@ -1242,6 +1234,12 @@
      ======================================================================== */
   function initGlobalEvents() {
     document.addEventListener("click", (e) => {
+      const draggedStage = e.target.closest(".bottle-3d-stage");
+      if (draggedStage && draggedStage.dataset.wasDragged === "1") {
+        draggedStage.dataset.wasDragged = "0";
+        return;
+      }
+
       const itemTrigger = e.target.closest("[data-open-item]");
       if (itemTrigger) {
         if (window.closeAppleSearch) window.closeAppleSearch();
@@ -1306,6 +1304,144 @@
   }
 
   /* ========================================================================
+     11. MOTOR 3D INTERACTIVO: LEVITACIÓN + GIRO AL CLIC/TOCAR + DRAG MANUAL
+     ======================================================================== */
+  function applyBottle3D(stage, rx, ry, tz, glareX, glareY, glareOpacity, scale = 1.04) {
+    const obj = stage.querySelector(".bottle-3d-object");
+    const shadow = stage.querySelector(".bottle-3d-shadow");
+    if (!obj) return;
+
+    obj.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+    obj.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+    obj.style.setProperty("--tz", `${tz.toFixed(1)}px`);
+    obj.style.setProperty("--scale", String(scale));
+    obj.style.setProperty("--glare-x", `${glareX.toFixed(1)}%`);
+    obj.style.setProperty("--glare-y", `${glareY.toFixed(1)}%`);
+    obj.style.setProperty("--glare-opacity", String(glareOpacity));
+
+    if (shadow) {
+      const sx = -ry * 0.85;
+      const sScale = Math.max(0.76, 1 - tz * 0.004);
+      shadow.style.setProperty("--shadow-x", `${sx.toFixed(1)}px`);
+      shadow.style.setProperty("--shadow-scale", sScale.toFixed(3));
+    }
+  }
+
+  function setBottleSpin(stage, spinning) {
+    stage.classList.toggle("is-spinning", spinning);
+    stage.setAttribute("aria-pressed", String(spinning));
+    const pill = stage.querySelector(".spin-toggle-pill");
+    if (pill) {
+      pill.textContent = spinning ? "⏸ Pausar" : "↻ Toca para girar";
+    }
+    if (!spinning) {
+      stage._baseRx = 0;
+      stage._baseRy = 0;
+      applyBottle3D(stage, 0, 0, 0, 50, 35, 0, 1);
+    }
+  }
+
+  function resetBottle3D(stage) {
+    stage.classList.remove("is-dragging");
+    setBottleSpin(stage, false);
+  }
+
+  function init3DBottleEngine() {
+    let activeDrag = null;
+
+    // 1. Arrastrar horizontal/vertical para controlar el ángulo manualmente (PC + móvil)
+    document.addEventListener("pointerdown", (e) => {
+      const stage = e.target.closest(".bottle-3d-stage");
+      if (!stage) return;
+      if (e.button && e.button !== 0) return;
+
+      const isModal = stage.classList.contains("is-modal-3d");
+      activeDrag = {
+        stage,
+        startX: e.clientX,
+        startY: e.clientY,
+        startRx: stage._baseRx || 0,
+        startRy: stage._baseRy || 0,
+        wasSpinning: stage.classList.contains("is-spinning"),
+        isModal,
+        moved: false
+      };
+      stage.dataset.wasDragged = "0";
+    });
+
+    document.addEventListener("pointermove", (e) => {
+      if (!activeDrag) return;
+      const { stage, startX, startY, startRx, startRy, isModal } = activeDrag;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      if (!activeDrag.moved && Math.hypot(dx, dy) > 8) {
+        activeDrag.moved = true;
+        stage.dataset.wasDragged = "1";
+        stage.classList.add("is-dragging");
+        if (activeDrag.wasSpinning) {
+          stage.classList.remove("is-spinning");
+        }
+      }
+
+      if (!activeDrag.moved) return;
+
+      const maxY = isModal ? 54 : 46;
+      const maxX = isModal ? 30 : 22;
+      const ry = Math.max(-maxY, Math.min(maxY, startRy + dx * 0.36));
+      const rx = Math.max(-maxX, Math.min(maxX, startRx - dy * 0.24));
+      stage._baseRx = rx;
+      stage._baseRy = ry;
+
+      const glareX = 50 + (ry / maxY) * 44;
+      const glareY = 38 - (rx / maxX) * 32;
+      applyBottle3D(stage, rx, ry, isModal ? 36 : 26, glareX, glareY, 0.92, isModal ? 1.06 : 1.045);
+    });
+
+    function finishDrag() {
+      if (!activeDrag) return;
+      const { stage, moved, isModal } = activeDrag;
+      stage.classList.remove("is-dragging");
+
+      if (moved) {
+        if (!isModal) {
+          // Retorno suave a posición frontal al soltar en tarjetas
+          stage._baseRx = 0;
+          stage._baseRy = 0;
+          applyBottle3D(stage, 0, 0, 0, 50, 35, 0, 1);
+          setBottleSpin(stage, false);
+        } else {
+          // En el modal conserva el ángulo inspeccionado hasta centrar o girar
+          const pill = stage.querySelector(".spin-toggle-pill");
+          if (pill) pill.textContent = "↻ Toca para girar";
+          stage.setAttribute("aria-pressed", "false");
+        }
+        setTimeout(() => {
+          stage.dataset.wasDragged = "0";
+        }, 80);
+      } else {
+        // Clic o toque limpio: alternar giro lento 3D / pausar
+        const nowSpinning = !stage.classList.contains("is-spinning");
+        setBottleSpin(stage, nowSpinning);
+      }
+
+      activeDrag = null;
+    }
+
+    window.addEventListener("pointerup", finishDrag);
+    window.addEventListener("pointercancel", finishDrag);
+
+    // Accesibilidad por teclado (Enter / Espacio sobre el envase alterna giro)
+    document.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("bottle-3d-stage")) {
+        e.preventDefault();
+        const nowSpinning = !e.target.classList.contains("is-spinning");
+        setBottleSpin(e.target, nowSpinning);
+      }
+    });
+  }
+
+  /* ========================================================================
      BOOTSTRAP
      ======================================================================== */
   document.addEventListener("DOMContentLoaded", () => {
@@ -1316,6 +1452,7 @@
     renderGuides();
     initAppleSearch();
     initGlobalEvents();
+    init3DBottleEngine();
     initObserversAndScroll();
   });
 })();
