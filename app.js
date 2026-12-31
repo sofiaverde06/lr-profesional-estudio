@@ -70,8 +70,9 @@
     pillsWrap.innerHTML = LINES.map(
       (line, idx) => `
       <button
-        class="hero-line-pill ${idx === 0 ? "active" : ""}"
+        class="hero-line-pill btn-liquid ${idx === 0 ? "active" : ""}"
         data-hero-idx="${idx}"
+        data-tooltip="${line.tagline}"
         role="tab"
         aria-selected="${idx === 0}"
       >
@@ -199,8 +200,9 @@
                  .map(
                    ([key, st], idx) => `
                  <button
-                   class="brazil-pill-btn ${idx === 0 ? "active" : ""}"
+                   class="brazil-pill-btn btn-liquid ${idx === 0 ? "active" : ""}"
                    data-brazil-theme="${key}"
+                   data-tooltip="Atmósfera del ritual: ${st.label}"
                    style="--chip-color: ${st.primary}; --chip-rgb: ${st.rgb};"
                    role="tab"
                    aria-selected="${idx === 0}"
@@ -338,7 +340,7 @@
       data-item-card="${item.id}"
       style="--card-accent: ${accent}; --card-secondary: ${secondary}; --card-rgb: ${rgb};"
     >
-      <div class="editorial-row-visual" data-open-item="${item.id}" data-open-tab="uso" role="button" tabindex="0" aria-label="Ver detalles de ${item.name}">
+      <div class="editorial-row-visual" data-open-item="${item.id}" data-open-tab="uso" data-tooltip="Ver ficha técnica y paso a paso" role="button" tabindex="0" aria-label="Ver detalles de ${item.name}">
         <span class="editorial-float-size">${sizeLabel}</span>
         ${renderItemVisual(item, "row")}
       </div>
@@ -346,7 +348,7 @@
       <div class="editorial-row-copy">
         <div class="editorial-copy-head">
           <span class="editorial-micro-kicker">${line.shortName} · ${sizeLabel}</span>
-          <h3 class="product-name-lg">${item.name}</h3>
+          <h3 class="product-name-lg var-weight-title">${item.name}</h3>
           <p class="bento-sub">${item.subtitle}</p>
         </div>
 
@@ -372,7 +374,7 @@
             <div class="actives-row">
               ${item.actives
                 .slice(0, 4)
-                .map((a) => `<span class="active-chip">${a}</span>`)
+                .map((a) => `<span class="active-chip" data-tooltip="Activo profesional de la fórmula">${a}</span>`)
                 .join("")}
             </div>
           </div>
@@ -383,12 +385,13 @@
             href="${getWhatsAppUrl(item.name)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-pill btn-pill-accent"
+            class="btn-pill btn-pill-accent btn-glow"
+            data-tooltip="Asesoría directa por WhatsApp"
           >
             ${UI_ICONS.whatsapp}
             <span>Consultar por WhatsApp</span>
           </a>
-          <button class="btn-pill btn-pill-ghost-editorial" data-open-item="${item.id}" data-open-tab="uso">
+          <button class="btn-pill btn-pill-ghost-editorial btn-liquid" data-open-item="${item.id}" data-open-tab="uso" data-tooltip="Ver paso a paso profesional">
             <span>Ver modo de uso</span>
             ${UI_ICONS.arrowRight}
           </button>
@@ -406,7 +409,7 @@
     >
       <div class="flagship-info-col">
         <div>
-          <h3 class="product-name-lg">${item.name}</h3>
+          <h3 class="product-name-lg var-weight-title">${item.name}</h3>
           <p class="product-lead-text" style="margin-top: 8px;">${item.purpose}</p>
         </div>
 
@@ -416,7 +419,7 @@
             <ul class="benefit-mini-list">
               ${item.benefits
                 .slice(0, 3)
-                .map((b) => `<li><span class="benefit-check">✓</span><span>${b}</span></li>`)
+                .map((b) => `<li><span class="benefit-check" data-tooltip="Beneficio comprobado en salón">✓</span><span>${b}</span></li>`)
                 .join("")}
             </ul>
           </div>
@@ -429,7 +432,7 @@
           <div>
             <div class="spec-label">Activos clave</div>
             <div class="actives-row">
-              ${item.actives.map((a) => `<span class="active-chip">${a}</span>`).join("")}
+              ${item.actives.map((a) => `<span class="active-chip" data-tooltip="Activo profesional de la fórmula">${a}</span>`).join("")}
             </div>
           </div>
         </div>
@@ -439,19 +442,20 @@
             href="${getWhatsAppUrl(item.name)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-pill btn-pill-accent"
+            class="btn-pill btn-pill-accent btn-glow"
+            data-tooltip="Asesoría directa por WhatsApp"
           >
             ${UI_ICONS.whatsapp}
             <span>Consultar por WhatsApp</span>
           </a>
-          <button class="btn-pill btn-pill-ghost-editorial" data-open-item="${item.id}" data-open-tab="uso">
+          <button class="btn-pill btn-pill-ghost-editorial btn-liquid" data-open-item="${item.id}" data-open-tab="uso" data-tooltip="Ver paso a paso profesional">
             <span>Ver modo de uso</span>
             ${UI_ICONS.arrowRight}
           </button>
         </div>
       </div>
 
-      <div class="flagship-visual-col" data-open-item="${item.id}" data-open-tab="uso" role="button" tabindex="0" aria-label="Ver detalles de ${item.name}">
+      <div class="flagship-visual-col" data-open-item="${item.id}" data-open-tab="uso" data-tooltip="Ver ficha técnica y paso a paso" role="button" tabindex="0" aria-label="Ver detalles de ${item.name}">
         <span class="flagship-size-tag">${item.size}</span>
         <div class="flagship-stage">
           ${renderItemVisual(item, "flag")}
@@ -479,14 +483,14 @@
       data-item-card="${item.id}"
       style="--card-accent: ${accent}; --card-secondary: ${secondary}; --card-rgb: ${rgb};"
     >
-      <div class="bento-visual-stage" data-open-item="${item.id}" data-open-tab="uso" role="button" tabindex="0" aria-label="Ver detalles de ${item.name}">
+      <div class="bento-visual-stage" data-open-item="${item.id}" data-open-tab="uso" data-tooltip="Ver ficha técnica y paso a paso" role="button" tabindex="0" aria-label="Ver detalles de ${item.name}">
         <span class="bento-size-badge"><span class="line-color-dot" style="background:${accent}; box-shadow: 0 0 8px rgba(${rgb},0.9);"></span>${sizeLabel}</span>
         ${renderItemVisual(item, "bento")}
       </div>
 
       <div class="bento-copy">
         <div>
-          <h3 class="bento-title">${item.name}</h3>
+          <h3 class="bento-title var-weight-title">${item.name}</h3>
           <p class="bento-sub">${item.subtitle}</p>
         </div>
 
@@ -512,7 +516,7 @@
             <div class="actives-row">
               ${item.actives
                 .slice(0, 4)
-                .map((a) => `<span class="active-chip">${a}</span>`)
+                .map((a) => `<span class="active-chip" data-tooltip="Activo profesional de la fórmula">${a}</span>`)
                 .join("")}
             </div>
           </div>
@@ -523,12 +527,13 @@
             href="${getWhatsAppUrl(item.name)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-pill btn-pill-sm btn-pill-accent"
+            class="btn-pill btn-pill-sm btn-pill-accent btn-glow"
+            data-tooltip="Asesoría directa por WhatsApp"
           >
             ${UI_ICONS.whatsapp}
             <span>Consultar por WhatsApp</span>
           </a>
-          <button class="btn-pill btn-pill-sm btn-pill-ghost-editorial" data-open-item="${item.id}" data-open-tab="uso">
+          <button class="btn-pill btn-pill-sm btn-pill-ghost-editorial btn-liquid" data-open-item="${item.id}" data-open-tab="uso" data-tooltip="Ver paso a paso profesional">
             <span>Ver modo de uso</span>
           </button>
         </div>
@@ -545,8 +550,9 @@
       const count = f.id === "todos" ? KITS.length : KITS.filter((k) => k.categories.includes(f.id)).length;
       return `
       <button
-        class="kit-filter-pill ${f.id === activeKitFilter ? "active" : ""}"
+        class="kit-filter-pill btn-liquid ${f.id === activeKitFilter ? "active" : ""}"
         data-kit-filter="${f.id}"
+        data-tooltip="Filtrar kits: ${f.label}"
         role="tab"
         aria-selected="${f.id === activeKitFilter}"
       >
@@ -650,14 +656,14 @@
               <span class="kit-num-pill">${String(kit.number).padStart(2, "0")}/20</span>
             </div>
 
-            <div class="kit-visual-stage" data-open-item="${kit.id}" data-open-tab="uso" role="button" tabindex="0" aria-label="Ver modo de uso de ${kit.name}">
+            <div class="kit-visual-stage" data-open-item="${kit.id}" data-open-tab="uso" data-tooltip="Ver protocolo completo de este kit" role="button" tabindex="0" aria-label="Ver modo de uso de ${kit.name}">
               ${renderItemVisual(kit, "kit")}
             </div>
           </div>
 
           <div class="kit-body">
             <div>
-              <h3 class="kit-title">${kit.name}</h3>
+              <h3 class="kit-title var-weight-title">${kit.name}</h3>
               <p class="kit-subtitle">${kit.subtitle}</p>
             </div>
 
@@ -679,12 +685,13 @@
               href="${getWhatsAppUrl(kit.name)}"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-pill btn-pill-sm btn-pill-accent"
+              class="btn-pill btn-pill-sm btn-pill-accent btn-glow"
+              data-tooltip="Asesoría directa por WhatsApp"
             >
               ${UI_ICONS.whatsapp}
               <span>Consultar por WhatsApp</span>
             </a>
-            <button class="btn-pill btn-pill-sm btn-pill-ghost-editorial" data-open-item="${kit.id}" data-open-tab="uso">
+            <button class="btn-pill btn-pill-sm btn-pill-ghost-editorial btn-liquid" data-open-item="${kit.id}" data-open-tab="uso" data-tooltip="Ver paso a paso del kit">
               <span>Ver modo de uso</span>
             </button>
           </div>
@@ -839,12 +846,13 @@
                 href="${getWhatsAppUrl(rec.name, `Mi diagnóstico capilar es: ${hairLabel} y busco ${goalLabel}`)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-pill btn-pill-gold"
+                class="btn-pill btn-pill-accent btn-glow"
+                data-tooltip="Asesoría directa por WhatsApp"
               >
                 ${UI_ICONS.whatsapp}
                 <span>Consultar por WhatsApp</span>
               </a>
-              <button class="btn-pill btn-pill-outline-gold" data-open-item="${rec.id}" data-open-tab="uso">
+              <button class="btn-pill btn-pill-outline-gold btn-liquid" data-open-item="${rec.id}" data-open-tab="uso" data-tooltip="Ver paso a paso completo">
                 <span>Ver modo de uso completo</span>
               </button>
               <button class="diag-restart-link" id="quizRestartBtn">Repetir diagnóstico</button>
@@ -1103,7 +1111,8 @@
               href="${getWhatsAppUrl(item.name)}"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-pill btn-pill-gold"
+              class="btn-pill btn-pill-accent btn-glow"
+              data-tooltip="Asesoría directa por WhatsApp"
             >
               ${UI_ICONS.whatsapp}
               <span>Consultar por WhatsApp</span>
@@ -1418,6 +1427,136 @@
   }
 
   /* ========================================================================
+     11. PRELOADER EDITORIAL (SVG LOGO DRAW) + SHIMMER + TOOLTIPS ELEGANTES
+     ======================================================================== */
+  function initPreloader() {
+    const preloader = document.getElementById("lrPreloader");
+    if (!preloader) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const minDuration = prefersReduced ? 120 : 950;
+    const startTime = performance.now();
+    let dismissed = false;
+
+    function dismissPreloader() {
+      if (dismissed) return;
+      dismissed = true;
+      const elapsed = performance.now() - startTime;
+      const wait = Math.max(0, minDuration - elapsed);
+      setTimeout(() => {
+        preloader.classList.add("is-hidden");
+        document.body.classList.remove("is-preloading");
+        setTimeout(() => {
+          preloader.setAttribute("aria-hidden", "true");
+        }, 700);
+      }, wait);
+    }
+
+    // Marcar imágenes ya cacheadas para limpiar shimmer sin parpadeo
+    function syncCachedImages() {
+      document.querySelectorAll(".visual-frame.is-loading img").forEach((img) => {
+        if (img.complete && img.naturalWidth > 0 && window.handleVisualLoad) {
+          window.handleVisualLoad(img);
+        }
+      });
+    }
+
+    syncCachedImages();
+    const heroImg = document.querySelector("#heroStage img");
+    if (heroImg && !heroImg.complete) {
+      heroImg.addEventListener("load", dismissPreloader, { once: true });
+      heroImg.addEventListener("error", dismissPreloader, { once: true });
+    } else {
+      dismissPreloader();
+    }
+
+    window.addEventListener("load", () => {
+      syncCachedImages();
+      dismissPreloader();
+    }, { once: true });
+
+    // Respaldo máximo para nunca bloquear la visualización
+    setTimeout(dismissPreloader, 2100);
+  }
+
+  function initTooltips() {
+    const tooltipEl = document.getElementById("lrTooltip");
+    const textEl = document.getElementById("lrTooltipText");
+    if (!tooltipEl || !textEl) return;
+
+    let activeTarget = null;
+
+    function positionTooltip(target) {
+      const rect = target.getBoundingClientRect();
+      tooltipEl.classList.remove("is-bottom");
+
+      const tipW = tooltipEl.offsetWidth || 180;
+      const tipH = tooltipEl.offsetHeight || 34;
+      const margin = 12;
+
+      let left = rect.left + rect.width / 2 - tipW / 2;
+      left = Math.max(margin, Math.min(window.innerWidth - tipW - margin, left));
+
+      let top = rect.top - tipH - 10;
+      let placeBottom = false;
+      if (top < 74) {
+        top = rect.bottom + 10;
+        placeBottom = true;
+      }
+
+      tooltipEl.style.left = `${Math.round(left)}px`;
+      tooltipEl.style.top = `${Math.round(top)}px`;
+      tooltipEl.classList.toggle("is-bottom", placeBottom);
+    }
+
+    function showTooltip(target) {
+      const msg = target.getAttribute("data-tooltip");
+      if (!msg) return;
+      activeTarget = target;
+      textEl.textContent = msg;
+      tooltipEl.setAttribute("aria-hidden", "false");
+      tooltipEl.classList.add("is-visible");
+      positionTooltip(target);
+    }
+
+    function hideTooltip() {
+      activeTarget = null;
+      tooltipEl.classList.remove("is-visible");
+      tooltipEl.setAttribute("aria-hidden", "true");
+    }
+
+    document.addEventListener("pointerover", (e) => {
+      if (e.pointerType === "touch") return;
+      const target = e.target.closest("[data-tooltip]");
+      if (target && target !== activeTarget) {
+        showTooltip(target);
+      }
+    });
+
+    document.addEventListener("pointerout", (e) => {
+      if (!activeTarget) return;
+      const related = e.relatedTarget;
+      if (!related || !activeTarget.contains(related)) {
+        const next = related && related.closest ? related.closest("[data-tooltip]") : null;
+        if (next) showTooltip(next);
+        else hideTooltip();
+      }
+    });
+
+    document.addEventListener("focusin", (e) => {
+      const target = e.target.closest("[data-tooltip]");
+      if (target) showTooltip(target);
+    });
+
+    document.addEventListener("focusout", () => {
+      hideTooltip();
+    });
+
+    window.addEventListener("scroll", hideTooltip, { passive: true });
+    document.addEventListener("pointerdown", hideTooltip, { passive: true });
+  }
+
+  /* ========================================================================
      BOOTSTRAP
      ======================================================================== */
   document.addEventListener("DOMContentLoaded", () => {
@@ -1429,5 +1568,7 @@
     initAppleSearch();
     initGlobalEvents();
     initObserversAndScroll();
+    initTooltips();
+    initPreloader();
   });
 })();

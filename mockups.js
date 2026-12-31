@@ -246,13 +246,20 @@ window.handleVisualError = function (imgEl) {
   frame.innerHTML = buildMockupMarkup(item || { id: itemId || "fb", name: imgEl.alt || "LR" }, "err");
 };
 
+window.handleVisualLoad = function (imgEl) {
+  const frame = imgEl.closest(".visual-frame");
+  if (!frame) return;
+  frame.classList.remove("is-loading");
+  frame.classList.add("is-loaded");
+};
+
 function renderItemVisual(item, uidSuffix = "") {
-  const isModal = uidSuffix === "modal";
+  const isModal = uidSuffix === "modal" || uidSuffix === "hero";
   if (item.image) {
-    const srcWithVer = item.image.includes("?") ? item.image : `${item.image}?v=6`;
+    const srcWithVer = item.image.includes("?") ? item.image : `${item.image}?v=9`;
     const fbAttr = item.fallbackImage ? `data-fallback="${item.fallbackImage}"` : "";
     return `
-      <div class="visual-frame has-photo">
+      <div class="visual-frame has-photo is-loading">
         <img
           src="${srcWithVer}"
           alt="${item.name}"
@@ -260,12 +267,13 @@ function renderItemVisual(item, uidSuffix = "") {
           decoding="async"
           data-item-id="${item.id || ""}"
           ${fbAttr}
+          onload="window.handleVisualLoad(this)"
           onerror="window.handleVisualError(this)"
         />
       </div>`;
   }
   return `
-    <div class="visual-frame has-mockup">
+    <div class="visual-frame has-mockup is-loaded">
       ${buildMockupMarkup(item, uidSuffix)}
     </div>`;
 }
